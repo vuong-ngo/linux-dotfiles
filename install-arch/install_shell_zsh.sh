@@ -19,8 +19,8 @@ echo -e "${BLUE}====================================================${NC}\n"
 # ------------------------------------------------------------------------------
 # STEP 1: Install core dependencies
 # ------------------------------------------------------------------------------
-echo -e "${YELLOW}[1/3] Installing core packages: Zsh, Git, Curl, Wget...${NC}"
-sudo pacman -S --needed --noconfirm zsh startship git curl wget less tree gawk
+echo -e "${YELLOW}[1/3] Installing core packages: Zsh, Starship, Tmux, Git, Curl, Wget...${NC}"
+sudo pacman -S --needed --noconfirm zsh starship tmux git curl wget less tree gawk
 
 # ------------------------------------------------------------------------------
 # STEP 2: Change the default shell
