@@ -32,21 +32,14 @@ Designed for large-scale workspace organization. Window indexing starts at `1` i
 Divide and conquer your terminal real estate using standard Vim **H, J, K, L** layouts.
 
 #### 🔸 Splitting Panes
-* `Prefix, v` : Split pane **Vertically** (Side-by-side). Inherits the current workspace path.
-* `Prefix, s` : Split pane **Horizontally** (Top-and-bottom). Inherits the current workspace path.
-* `Prefix, |` : Split pane using the alternate layout switch.
-* `Prefix, c` : Close/Kill the currently focused pane.
+* `Prefix, |` : Split pane **Vertically** (Side-by-side). Inherits current directory.
+* `Prefix, -` : Split pane **Horizontally** (Top-and-bottom). Inherits current directory.
 
 #### 🔸 Pane Navigation
-You can switch focus between active panes using two methods. The `Alt` method bypasses the Prefix entirely for instant movement:
-
-* **Method 1 (Alt-driven — No Prefix Required):**
-    * `Alt + h` : Move to the Left pane
-    * `Alt + l` : Move to the Right pane
-    * `Alt + k` : Move to the Upper pane
-    * `Alt + j` : Move to the Lower pane
-* **Method 2 (Prefix-driven):**
-    * Press `Prefix, h` / `j` / `k` / `l` to navigate in the corresponding directions.
+* `Prefix, h` : Move to Left pane
+* `Prefix, j` : Move to Lower pane
+* `Prefix, k` : Move to Upper pane
+* `Prefix, l` : Move to Right pane
 
 #### 🔸 Pane Resizing
 Press `Prefix` once, then press and hold **Shift + [H/J/K/L]**. The `-r` repeatable flag is enabled, allowing you to fine-tune the sizes by tapping the directions continuously without hitting the Prefix again.
@@ -60,7 +53,7 @@ Press `Prefix` once, then press and hold **Shift + [H/J/K/L]**. The `-r` repeata
 ### 3. Vim-Style Copy Mode & Clipboard
 Full integration with system clipboards utilizing standard Vim navigation controls.
 
-* **Enter Copy Mode:** Press `Prefix, v` (or the default `Prefix, [`).
+* **Enter Copy Mode:** Press `Prefix, v` (or default `Prefix, [`).
 
 Once the status bar at the top changes to the Purple **VISUAL** banner, use the following keys to browse buffer history and copy data:
 
