@@ -216,16 +216,24 @@ mkcd() {
 # 9. PROMPT INITIALIZATION (Starship)
 # ------------------------------------------------------------
 if (( $+commands[starship] )); then
-eval "$(starship init zsh)"
+    # Prevent infinite recursive wrapping of zle-keymap-select on reload/re-source
+    if [[ "${widgets[zle-keymap-select]-}" == *"starship"* ]]; then
+        zle -D zle-keymap-select 2>/dev/null
+        unset __starship_preserved_zle_keymap_select
+    fi
+    eval "$(starship init zsh)"
 fi
 
 # ------------------------------------------------------------
 # 10. PLUGINS (Autosuggestions & Syntax Highlighting)
 # ------------------------------------------------------------
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
+export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 if [[ -f ~/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
     source ~/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+    # Ctrl + Space to accept autosuggestion instantly
+    bindkey '^ ' autosuggest-accept
 fi
 
 # Syntax highlighting MUST remain at the very bottom
