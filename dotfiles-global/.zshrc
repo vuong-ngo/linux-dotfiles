@@ -174,6 +174,8 @@ export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 export COLORTERM="truecolor"
 export ARCHFLAGS="-arch $(uname -m)"
+export LESS='-R -F -X -i'
+export MANPAGER="less -R --use-color -Dd+r -Du+b"
 
 # Editors
 if [[ -n $SSH_CONNECTION ]]; then
@@ -199,7 +201,7 @@ alias diff='diff --color=auto'
 alias cp='cp -iv'
 alias mv='mv -iv'
 alias rm='rm -I'
-
+alias open='xdg-open >/dev/null 2>&1'
 alias reload='source ~/.zshrc && echo "Zsh reloaded successfully!"'
 
 # Include Niri helper script aliases
