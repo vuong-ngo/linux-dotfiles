@@ -17,11 +17,11 @@ animations {
     // ANIMATION MAIN
     // =====================================
     horizontal-view-movement {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=680 epsilon=0.0001
     }
 
     window-movement {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=700 epsilon=0.0001
     }
 
     window-resize {
@@ -29,7 +29,7 @@ animations {
     }
 
     workspace-switch {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=720 epsilon=0.0001
     }
 
     overview-open-close {
@@ -53,93 +53,66 @@ animations {
         curve "ease-out-quad"
     }
 
-    // =====================================
-    // WINDOW OPEN ANIMATION
-    // =====================================
+    // The window unfolds symmetrically from its center line toward top and bottom.
     window-open {
-        duration-ms 200
-        curve "ease-out-quad"
+        duration-ms 255
+        curve "cubic-bezier" 0.32 0.12 0.38 1.0
         custom-shader r"
-            vec4 open_circular_iris_tl(vec3 coords_geo, vec3 size_geo) {
-                vec3 coords_tex = niri_geo_to_tex * coords_geo;
-                vec2 uv = coords_tex.st;
-                
-                float p = niri_clamped_progress;
-                
-                vec2 center = vec2(0.0, 0.0);
-                
-                vec2 aspect_uv = uv - center;
-                aspect_uv.x *= size_geo.x / max(size_geo.y, 1.0);
-                
-                float dist = length(aspect_uv);
-                
-                float max_radius = length(vec2(1.0 * (size_geo.x / max(size_geo.y, 1.0)), 1.0));
-                float current_radius = max_radius * p;
-                
-                float feather = 0.03;
-                
-                if (dist > current_radius) {
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                float openness = niri_clamped_progress;
+                vec2 size = max(size_geo.xy, vec2(1.0));
+                float feather = clamp(72.0 / size.y, 0.035, 0.14);
+                vec2 position = clamp(coords_geo.xy, 0.0, 1.0);
+                float distance_from_center = abs(position.y - 0.5);
+                float edge = 0.5 * openness;
+                float opacity = (1.0 - smoothstep(edge, edge + feather, distance_from_center))
+                    * smoothstep(0.0, 0.75, openness);
+                if (opacity <= 0.0) {
                     return vec4(0.0);
                 }
-                
-                vec4 color = texture2D(niri_tex, uv);
-                
-                float alpha = smoothstep(current_radius, current_radius - feather, dist);
-                color *= alpha;
-                
-                color *= smoothstep(0.0, 0.2, p);
-                
-                return color;
-            }
 
-            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
-                return open_circular_iris_tl(coords_geo, size_geo);
+                float travel = 1.0 - openness;
+                float scale = 1.0 - 0.008 * travel;
+                float vertical_direction = position.y < 0.5 ? -1.0 : 1.0;
+                vec2 offset = vec2(0.0, vertical_direction * 3.0 * travel) / size;
+                vec2 sample_pos = (coords_geo.xy - vec2(0.5) + offset) / scale + vec2(0.5);
+                vec2 uv = (niri_geo_to_tex * vec3(sample_pos, 1.0)).xy;
+                if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+                    return vec4(0.0);
+                }
+                return texture2D(niri_tex, uv) * opacity;
             }
         "
     }
 
-
-    // =====================================
-    // WINDOW CLOSE ANIMATION
-    // =====================================
+    // Top and bottom edges gently meet at the center as the window closes.
     window-close {
-        duration-ms 200
-        curve "ease-out-quad"
+        duration-ms 290
+        curve "cubic-bezier" 0.32 0.04 0.48 1.0
         custom-shader r"
-            vec4 close_circular_iris_tl(vec3 coords_geo, vec3 size_geo) {
-                vec3 coords_tex = niri_geo_to_tex * coords_geo;
-                vec2 uv = coords_tex.st;
-                
-                float p = niri_clamped_progress;
-                
-                vec2 center = vec2(0.0, 0.0);
-                
-                vec2 aspect_uv = uv - center;
-                aspect_uv.x *= size_geo.x / max(size_geo.y, 1.0);
-                
-                float dist = length(aspect_uv);
-                
-                float max_radius = length(vec2(1.0 * (size_geo.x / max(size_geo.y, 1.0)), 1.0));
-                float current_radius = max_radius * (1.0 - p);
-                
-                float feather = 0.03;
-
-                if (dist > current_radius) {
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float openness = 1.0 - niri_clamped_progress;
+                vec2 size = max(size_geo.xy, vec2(1.0));
+                float feather = clamp(72.0 / size.y, 0.035, 0.14);
+                vec2 position = clamp(coords_geo.xy, 0.0, 1.0);
+                float distance_from_center = abs(position.y - 0.5);
+                float edge = 0.5 * openness;
+                float opacity = (1.0 - smoothstep(edge, edge + feather, distance_from_center))
+                    * smoothstep(0.0, 0.75, openness);
+                if (opacity <= 0.0) {
                     return vec4(0.0);
                 }
-                
-                vec4 color = texture2D(niri_tex, uv);
-                
-                float alpha = smoothstep(current_radius, current_radius - feather, dist);
-                color *= alpha;
-                
-                color *= smoothstep(1.0, 0.8, p);
-                
-                return color;
-            }
 
-            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
-                return close_circular_iris_tl(coords_geo, size_geo);
+                float travel = 1.0 - openness;
+                float scale = 1.0 - 0.008 * travel;
+                float vertical_direction = position.y < 0.5 ? -1.0 : 1.0;
+                vec2 offset = vec2(0.0, vertical_direction * 3.0 * travel) / size;
+                vec2 sample_pos = (coords_geo.xy - vec2(0.5) + offset) / scale + vec2(0.5);
+                vec2 uv = (niri_geo_to_tex * vec3(sample_pos, 1.0)).xy;
+                if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+                    return vec4(0.0);
+                }
+                return texture2D(niri_tex, uv) * opacity;
             }
         "
     }
