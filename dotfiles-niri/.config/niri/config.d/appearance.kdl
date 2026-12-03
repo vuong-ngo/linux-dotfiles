@@ -46,7 +46,7 @@ layout {
 
     insert-hint {
         on
-        color "rgba(255, 255, 255, 0.25)"
+        color "rgba(255, 255, 255, 0.15)"
     }
 
     struts {
@@ -58,38 +58,17 @@ layout {
 }
 
 // =====================================
-// WINDOW TAB & RECENT WINDOWS STYLE
-// =====================================
-// https://niri-wm.github.io/niri/Configuration%3A-Recent-Windows.html
-
-recent-windows {
-    off
-    debounce-ms 200
-    open-delay-ms 150
-
-    highlight {
-        active-color "#ffffffaa"
-        urgent-color "#ffffffff"
-    }
-
-    previews {
-        max-height 400
-        max-scale 0.5
-    }
-}
-
-// =====================================
 // WINDOW RULES
 // =====================================
 // https://niri-wm.github.io/niri/Configuration%3A-Window-Rules.html
 
 // Global window geometry & styling (14px rounded corners, crisp and lightweight)
 window-rule {
-    geometry-corner-radius 0
+    geometry-corner-radius 14
     clip-to-geometry true
     draw-border-with-background true
     tiled-state true
-    scroll-factor 0.75
+    scroll-factor 1.0
 }
 
 // Picture-in-Picture
@@ -175,7 +154,7 @@ window-rule {
 window-rule {
     match app-id=r#"^jetbrains-.*$"# title=r#".*( - | – ).*"#
     open-floating false
-    default-column-width { proportion 0.85; }
+    default-column-width { proportion 1.0; }
 }
 
 window-rule {
@@ -212,9 +191,9 @@ window-rule {
 // https://niri-wm.github.io/niri/Configuration%3A-Layer-Rules.html
 
 layer-rule {
-    geometry-corner-radius 0
+    geometry-corner-radius 14
     popups {
-        geometry-corner-radius 0
+        geometry-corner-radius 14
     }
 }
 
@@ -224,8 +203,22 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="^launcher$"
+    match namespace="^(launcher|rofi|notifications|swaync-control-center|swaync-notification-window)$"
+    shadow { off; }
+}
+
+layer-rule {
     match namespace="^rofi$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// Standard menus have rounded corners. The fullscreen Power Menu uses the top layer.
+layer-rule {
+    match namespace="^rofi$" layer="overlay"
+    geometry-corner-radius 14
 }
 
 layer-rule {
@@ -234,11 +227,6 @@ layer-rule {
 
     match at-startup=true
     place-within-backdrop true
-}
-
-layer-rule {
-    match namespace="^launcher$"
-    shadow { off; }
 }
 
 // Put swaybg inside the overview backdrop

@@ -17,7 +17,7 @@ binds {
     Mod+Return       hotkey-overlay-title="Open Terminal (kitty)"              { spawn "kitty" "--single-instance"; }
     Mod+E            hotkey-overlay-title="Open File Manager (Nautilus)"      { spawn "nautilus"; }
     Mod+A            hotkey-overlay-title="Open Application Launcher (Rofi)"  { spawn-sh "$HOME/.config/rofi/scripts/app-launcher/app-launcher.sh"; }
-    Mod+Shift+A      hotkey-overlay-title="Open GPU App Launcher (NVIDIA)"    { spawn-sh "$HOME/.config/rofi/scripts/nvidia-launcher/nvidia-launcher.sh"; }
+    Mod+Shift+A      hotkey-overlay-title="Open GPU App Launcher (NVIDIA)"    { spawn-sh "$HOME/.config/rofi/scripts/nvidia-run/nvidia-run.sh"; }
 
     Mod+V            hotkey-overlay-title="Clipboard Manager (Rofi)"          { spawn-sh "$HOME/.config/rofi/scripts/clipboard-manager/clipboard-manager.sh"; }
     Mod+N            hotkey-overlay-title="Toggle Notification Center"        { spawn "swaync-client" "-t" "-sw"; }
@@ -196,9 +196,25 @@ binds {
 }
 
 // =====================================
-// RECENT WINDOWS SWITCHER (ALT+TAB)
+// WINDOW TAB & RECENT WINDOWS STYLE
 // =====================================
+// https://niri-wm.github.io/niri/Configuration%3A-Recent-Windows.html
+
 recent-windows {
+    on
+    debounce-ms 200
+    open-delay-ms 150
+
+    highlight {
+        active-color "#ffffffaa"
+        urgent-color "#ffffffff"
+    }
+
+    previews {
+        max-height 400
+        max-scale 0.5
+    }
+
     binds {
         Alt+Tab       hotkey-overlay-title="Next Window"                      { next-window; }
         Alt+Shift+Tab hotkey-overlay-title="Previous Window"                  { previous-window; }
