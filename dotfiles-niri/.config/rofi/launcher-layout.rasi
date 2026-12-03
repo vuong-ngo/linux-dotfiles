@@ -1,0 +1,127 @@
+@import "global.rasi"
+
+configuration {
+    font: "JetBrainsMono Nerd Font Bold 14px";
+    show-icons: true;
+    drun-display-format: "{name}";
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    width: calc((100% - 32px) min 1040px);
+    border: 1px;
+    border-radius: @radius-window;
+    border-color: @border-colour;
+    background-color: @background;
+}
+
+mainbox {
+    orientation: horizontal;
+    spacing: 0px;
+    children: [ box-sidebar, box-results ];
+}
+
+box-sidebar {
+    orientation: vertical;
+    spacing: 10px;
+    padding: 18px;
+    background-color: @background-alt;
+    background-image: url("/home/ngoducvuong/.cache/current_wallpaper", height);
+    children: [ inputbar, box-sidebar-space ];
+}
+
+box-sidebar-space {
+    expand: true;
+}
+
+box-results {
+    orientation: vertical;
+    padding: 16px;
+    children: [ listview ];
+}
+
+inputbar {
+    spacing: 8px;
+    padding: 10px 12px;
+    border: 1px;
+    border-radius: @radius-box;
+    border-color: @border-subtle;
+    background-color: @background-alt;
+    text-color: @foreground;
+    children: [ textbox-prompt-colon, entry ];
+}
+
+textbox-prompt-colon {
+    expand: false;
+    str: "󰍉";
+    text-color: @accent;
+    vertical-align: 0.5;
+}
+
+entry {
+    text-color: @foreground;
+    placeholder: "Search applications…";
+    placeholder-color: @foreground-muted;
+    vertical-align: 0.5;
+    cursor: text;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    spacing: 4px;
+    cycle: true;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    spacing: 10px;
+    padding: 9px 12px;
+    border: 1px;
+    border-color: transparent;
+    border-radius: @radius-item;
+    text-color: @foreground;
+    cursor: pointer;
+}
+
+element selected.normal {
+    background-color: @selected;
+    border-color: @border-highlight;
+    text-color: @selected-text;
+}
+
+element-icon {
+    size: 28px;
+    cursor: inherit;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+    highlight: bold;
+    cursor: inherit;
+}
+
+mode-switcher {
+    spacing: 6px;
+}
+
+button {
+    padding: 8px 7px;
+    border: 1px;
+    border-radius: @radius-tag;
+    border-color: @border-subtle;
+    background-color: @background-alt;
+    text-color: @foreground-muted;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @selected;
+    border-color: @border-highlight;
+    text-color: @selected-text;
+}
+
