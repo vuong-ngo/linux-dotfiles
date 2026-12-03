@@ -229,17 +229,24 @@ fi
 # ------------------------------------------------------------
 # 10. PLUGINS (Autosuggestions & Syntax Highlighting)
 # ------------------------------------------------------------
-export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
-export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_PLUGIN_DIR="${HOME}/.config/zsh/plugins"
 
-if [[ -f ~/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-    source ~/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-    # Ctrl + Space to accept autosuggestion instantly
-    bindkey '^ ' autosuggest-accept
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086' # Ghost text color
+export ZSH_AUTOSUGGEST_STRATEGY=(history completion) # Suggest from history first, then completion
+
+# Extra Tab completions (before compinit)
+if [[ -d "$ZSH_PLUGIN_DIR/zsh-completions/src" ]]; then
+    fpath=("$ZSH_PLUGIN_DIR/zsh-completions/src" $fpath)
+fi
+autoload -Uz compinit && compinit
+
+# Inline autosuggestions
+if [[ -f "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    bindkey '^ ' autosuggest-accept # Accept suggestion with Ctrl+Space
 fi
 
 # Syntax highlighting MUST remain at the very bottom
-if [[ -f ~/.config/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-    source ~/.config/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+if [[ -f "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+    source "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
-
