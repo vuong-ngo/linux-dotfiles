@@ -134,7 +134,7 @@ main() {
             bash "$NIRI_SCRIPTS_DIR/show_pin.sh"
             ;;
         *"NVIDIA GPU"*)
-            bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/nvidia-launcher/nvidia-launcher.sh"
+            bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/nvidia-run/nvidia-run.sh"
             ;;
         *"Wallpaper Selector"*)
             bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/wallpaper-picker/wallpaper-picker.sh"

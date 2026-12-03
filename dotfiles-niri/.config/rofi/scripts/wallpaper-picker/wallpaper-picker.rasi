@@ -1,13 +1,9 @@
-/*****----- Configuration for Wallpaper Picker (Inputbar on Top, Gallery Below, SwayNC Style) -----*****/
 configuration {
     show-icons:                 true;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Global Properties -----*****/
-@import                         "~/.config/rofi/global.rasi"
+@import "../../global.rasi"
 
-/*****----- Main Window (Floating Bottom Gallery, Pure 0px Sharp Geometry) -----*****/
 window {
     transparency:                "real";
     location:                    south;
@@ -16,18 +12,17 @@ window {
     width:                       1440px;
     height:                      310px;
     x-offset:                    0px;
-    y-offset:                    24px;
+    y-offset:                    -24px;
 
     enabled:                     true;
     border:                      1px;
-    border-radius:               0px;
+    border-radius:               @radius-window;
     border-color:                @border-colour;
     background-color:            @background;
     padding:                     14px;
     cursor:                      "default";
 }
 
-/*****----- Main Box -----*****/
 mainbox {
     enabled:                     true;
     spacing:                     10px;
@@ -37,13 +32,12 @@ mainbox {
     children:                    [ "inputbar", "listview" ];
 }
 
-/*****----- Inputbar (On Top: SwayNC Modular Framed Container) -----*****/
 inputbar {
     enabled:                     true;
     spacing:                     10px;
     padding:                     8px 14px;
     border:                      1px;
-    border-radius:               0px;
+    border-radius:               @radius-box;
     border-color:                @border-subtle;
     background-color:            @background-alt;
     text-color:                  @foreground;
@@ -57,7 +51,6 @@ textbox-prompt-colon {
     background-color:            transparent;
     text-color:                  @accent;
     vertical-align:              0.5;
-    font:                        "JetBrainsMono Nerd Font Bold 12";
 }
 
 entry {
@@ -68,10 +61,8 @@ entry {
     placeholder:                 "Filter wallpapers...";
     placeholder-color:           @foreground-muted;
     vertical-align:              0.5;
-    font:                        "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Listview (Below: Horizontal Gallery Row) -----*****/
 listview {
     enabled:                     true;
     expand:                      false;
@@ -93,14 +84,13 @@ listview {
     cursor:                      "default";
 }
 
-/*****----- Elements (SwayNC-styled Modular Wallpaper Cards) -----*****/
 element {
     enabled:                     true;
     orientation:                 vertical;
     spacing:                     6px;
     margin:                      0px;
     padding:                     8px;
-    border-radius:               0px;
+    border-radius:               @radius-item;
     border:                      1px 1px 1px 3px;
     border-color:                @border-subtle;
     background-color:            @background-card;
@@ -128,12 +118,12 @@ element-icon {
     cursor:                      inherit;
     horizontal-align:            0.5;
     vertical-align:              0.5;
-    border-radius:               0px;
+    border-radius:               @radius-tag;
 }
 
 element-text {
     background-color:            transparent;
     text-color:                  inherit;
-    font:                        "JetBrainsMono Nerd Font Bold 10.5";
+
     horizontal-align:            0.5;
 }

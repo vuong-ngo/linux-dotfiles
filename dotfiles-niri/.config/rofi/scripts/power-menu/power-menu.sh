@@ -22,10 +22,26 @@ hibernate="󰒲"
 reboot="󰑓"
 shutdown="󰐥"
 
-options="$lock\n$logout\n$sleep_opt\n$hibernate\n$reboot\n$shutdown"
+escape_rasi_string() {
+    local value=${1//$'\n'/ }
+    value=${value//\\/\\\\}
+    printf '%s' "${value//\"/\\\"}"
+}
 
-chosen="$(echo -e "$options" | rofi -dmenu -i -p "󰐥 " \
-    -theme ~/.config/rofi/scripts/power-menu/power-menu.rasi)"
+theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/power-menu/power-menu.rasi"
+title="Power menu"
+if username=$(id -un); then
+    title="Goodbye $username"
+fi
+
+override="textbox-power-title { content: \"$(escape_rasi_string "$title")\"; }"
+if uptime_text=$(LC_ALL=C uptime -p 2>/dev/null); then
+    override+=" box-power-uptime { enabled: true; }
+textbox-power-uptime { content: \"$(escape_rasi_string "Uptime: ${uptime_text#up }")\"; }"
+fi
+
+chosen=$(printf '%s\n' "$lock" "$sleep_opt" "$hibernate" "$logout" "$reboot" "$shutdown" |
+    rofi -dmenu -no-custom -theme "$theme" -theme-str "$override")
 
 case "$chosen" in
     "$lock")
@@ -36,7 +52,7 @@ case "$chosen" in
         ;;
     "$sleep_opt")
         swaync-client -cp &
-        lock_screen & 
+        lock_screen &
         sleep 0.5
         systemctl suspend
         ;;

@@ -1,13 +1,9 @@
-/*****----- Control Center Dedicated Rofi Theme (SwayNC Architectural Style & Compact 10.5 Type) -----*****/
 configuration {
     show-icons:                 false;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Imports -----*****/
-@import                         "~/.config/rofi/global.rasi"
+@import "../../global.rasi"
 
-/*****----- Main Window (Pure 0px Sharp Geometry) -----*****/
 window {
     transparency:               "real";
     location:                   center;
@@ -21,13 +17,12 @@ window {
     margin:                     0px;
     padding:                    0px;
     border:                     1px;
-    border-radius:              0px;
+    border-radius:              @radius-window;
     border-color:               @border-colour;
     background-color:           @background;
     cursor:                     "default";
 }
 
-/*****----- Main Box -----*****/
 mainbox {
     enabled:                    true;
     spacing:                    12px;
@@ -37,14 +32,13 @@ mainbox {
     children:                   [ "inputbar", "listview" ];
 }
 
-/*****----- Inputbar (SwayNC Modular Framed Container) -----*****/
 inputbar {
     enabled:                    true;
     spacing:                    10px;
     margin:                     0px;
     padding:                    10px 16px;
     border:                     1px;
-    border-radius:              0px;
+    border-radius:              @radius-box;
     border-color:               @border-subtle;
     background-color:           @background-alt;
     text-color:                 @foreground;
@@ -58,17 +52,14 @@ textbox-prompt-colon {
     background-color:           transparent;
     text-color:                 @accent;
     vertical-align:             0.5;
-    font:                       "JetBrainsMono Nerd Font Bold 12";
 }
 
 prompt {
     enabled:                    true;
     background-color:           transparent;
     text-color:                 @foreground;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Listview -----*****/
 listview {
     enabled:                    true;
     columns:                    1;
@@ -89,13 +80,12 @@ listview {
     cursor:                     "default";
 }
 
-/*****----- Elements (SwayNC-styled Modular Cards with Accent Edge) -----*****/
 element {
     enabled:                    true;
     spacing:                    10px;
     margin:                     0px;
     padding:                    9px 14px;
-    border-radius:              0px;
+    border-radius:              @radius-item;
     border:                     1px 1px 1px 3px;
     border-color:               @border-subtle;
     background-color:           @background-card;
@@ -124,5 +114,4 @@ element-text {
     cursor:                     inherit;
     vertical-align:             0.5;
     horizontal-align:           0.0;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }

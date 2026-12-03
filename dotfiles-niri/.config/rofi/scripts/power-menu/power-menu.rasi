@@ -1,87 +1,110 @@
-/*****----- Configuration for Minimalist Power Menu (SwayNC Architectural Style & Compact 10.5 Type) -----*****/
+@import "../../global.rasi"
+
 configuration {
-    show-icons:                 false;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
+    show-icons: false;
+    wayland-layer: "top";
+    kb-row-left: "Left,Alt+h";
+    kb-row-right: "Right,Alt+l";
+    kb-move-char-back: "Control+b";
+    kb-move-char-forward: "Control+f";
 }
 
-/*****----- Global Properties -----*****/
-@import                          "~/.config/rofi/global.rasi"
-
-/*****----- Main Window (Floating Top Bar, Pure 0px Sharp Geometry) -----*****/
 window {
-    transparency:       "real";
-    location:           north;
-    anchor:             north;
-    fullscreen:         false;
-    width:              540px;
-    x-offset:           0px;
-    y-offset:           24px;
-
-    border:             1px;
-    border-radius:      0px;
-    border-color:       @border-colour;
-    background-color:   @background;
-    padding:            14px;
-    cursor:             "default";
+    transparency: "real";
+    location: center;
+    anchor: center;
+    fullscreen: true;
+    border: 0px;
+    border-radius: 0px;
+    padding: 0px;
+    background-color: @power-overlay;
 }
 
-/*****----- Main Box -----*****/
 mainbox {
-    enabled:            true;
-    spacing:            0px;
-    margin:             0px;
-    padding:            0px;
-    background-color:   transparent;
-    children:           [ "listview" ];
+    orientation: vertical;
+    children: [ box-top-space, box-power-row, box-bottom-space ];
+    spacing: 0px;
 }
 
-/*****----- Listview (6 Centered Icons) -----*****/
+box-top-space, box-bottom-space,
+box-left-space, box-right-space,
+box-uptime-left, box-uptime-right {
+    expand: true;
+}
+
+box-power-row {
+    orientation: horizontal;
+    expand: false;
+    spacing: 0px;
+    children: [ box-left-space, box-power-content, box-right-space ];
+}
+
+box-power-content {
+    orientation: vertical;
+    expand: false;
+    width: calc((100% - 32px) min 660px);
+    spacing: 34px;
+    children: [ textbox-power-title, listview, box-power-uptime ];
+}
+
+textbox-power-title {
+    expand: false;
+    horizontal-align: 0.5;
+    font: "JetBrainsMono Nerd Font ExtraBold Italic 34px";
+    text-color: @foreground;
+}
+
 listview {
-    enabled:            true;
-    columns:            6;
-    lines:              1;
-    cycle:              true;
-    dynamic:            true;
-    scrollbar:          false;
-    layout:             vertical;
-
-    spacing:            8px;
-    background-color:   transparent;
-    text-color:         @foreground;
-    cursor:             "default";
+    expand: false;
+    columns: 6;
+    lines: 1;
+    cycle: true;
+    fixed-height: true;
+    fixed-columns: true;
+    scrollbar: false;
+    spacing: 18px;
 }
 
-/*****----- Elements (SwayNC-styled Modular Icon Tiles) -----*****/
 element {
-    enabled:            true;
-    padding:            14px 0px;
-    border-radius:      0px;
-    border:             1px 1px 1px 3px;
-    border-color:       @border-subtle;
-    background-color:   @background-card;
-    text-color:         @foreground;
-    cursor:             pointer;
-}
-
-element normal.normal, element alternate.normal {
-    background-color:   @background-card;
-    text-color:         @foreground;
-    border:             1px 1px 1px 3px;
-    border-color:       @border-subtle;
+    children: [ element-text ];
+    padding: 20px 0px;
+    border-radius: @radius-window;
+    border: 1px;
+    border-color: transparent;
+    background-color: @power-button;
+    text-color: @foreground;
+    cursor: pointer;
 }
 
 element selected.normal {
-    background-color:   @selected;
-    text-color:         @selected-text;
-    border:             1px 1px 1px 4px;
-    border-color:       @border-highlight;
+    background-color: @power-button-selected;
+    border-color: @border-highlight;
+    text-color: @selected-text;
 }
 
 element-text {
-    font:               "JetBrainsMono Nerd Font Bold 22";
-    background-color:   transparent;
-    text-color:         inherit;
-    cursor:             inherit;
-    vertical-align:     0.5;
-    horizontal-align:   0.5;
+    font: @power-icon-font;
+    text-color: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+
+box-power-uptime {
+    enabled: false;
+    orientation: horizontal;
+    expand: false;
+    spacing: 0px;
+    children: [ box-uptime-left, textbox-power-uptime, box-uptime-right ];
+}
+
+textbox-power-uptime {
+    expand: false;
+    width: 264px;
+    padding: 8px 13px;
+    border-radius: @radius-box;
+    background-color: @power-button;
+    text-color: @foreground;
+    horizontal-align: 0.5;
+    font: "JetBrainsMono Nerd Font SemiBold 13px";
 }

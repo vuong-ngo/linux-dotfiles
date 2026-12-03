@@ -1,13 +1,9 @@
-/*****----- Configuration for Clipboard Manager (Bottom-Left Corner Floating, SwayNC Style & 10.5 Type) -----*****/
 configuration {
     show-icons:                 false;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Global Properties -----*****/
-@import                         "~/.config/rofi/global.rasi"
+@import "../../global.rasi"
 
-/*****----- Main Window (Floating Bottom-Left Corner with Offset) -----*****/
 window {
     transparency:                "real";
     location:                    south west;
@@ -15,19 +11,18 @@ window {
     fullscreen:                  false;
     width:                       580px;
     x-offset:                    24px;
-    y-offset:                    24px;
+    y-offset:                    -24px;
 
     enabled:                     true;
     margin:                      0px;
     padding:                     16px;
     border:                      1px;
-    border-radius:               0px;
+    border-radius:               @radius-window;
     border-color:                @border-colour;
     background-color:            @background;
     cursor:                      "default";
 }
 
-/*****----- Main Box -----*****/
 mainbox {
     enabled:                     true;
     spacing:                     10px;
@@ -37,13 +32,12 @@ mainbox {
     children:                    [ "inputbar", "message", "listview" ];
 }
 
-/*****----- Inputbar (SwayNC Modular Framed Container) -----*****/
 inputbar {
     enabled:                     true;
     spacing:                     10px;
     margin:                      0px;
     padding:                     10px 14px;
-    border-radius:               0px;
+    border-radius:               @radius-box;
     border:                      1px;
     border-color:                @border-subtle;
     background-color:            @background-alt;
@@ -55,7 +49,7 @@ prompt {
     enabled:                     true;
     background-color:            transparent;
     text-color:                  @accent;
-    font:                        "JetBrainsMono Nerd Font Bold 12";
+
     vertical-align:              0.5;
 }
 
@@ -67,15 +61,13 @@ entry {
     placeholder:                 "Search clipboard history...";
     placeholder-color:           @foreground-muted;
     vertical-align:              0.5;
-    font:                        "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Message Header (Shortcuts Info) -----*****/
 message {
     enabled:                     true;
     margin:                      0px;
     padding:                     7px 12px;
-    border-radius:               0px;
+    border-radius:               @radius-tag;
     border:                      1px;
     border-color:                @border-subtle;
     background-color:            @background-alt;
@@ -83,14 +75,13 @@ message {
 }
 
 textbox {
-    font:                        "JetBrainsMono Nerd Font Bold 9.5";
+
     background-color:            transparent;
     text-color:                  @foreground-muted;
     vertical-align:              0.5;
     horizontal-align:            0.5;
 }
 
-/*****----- Listview (Elevated Card Layout) -----*****/
 listview {
     enabled:                     true;
     columns:                     1;
@@ -111,13 +102,12 @@ listview {
     cursor:                      "default";
 }
 
-/*****----- Elements (SwayNC-styled Modular Cards with Accent Edge) -----*****/
 element {
     enabled:                     true;
     spacing:                     10px;
     margin:                      0px;
     padding:                     9px 13px;
-    border-radius:               0px;
+    border-radius:               @radius-item;
     border:                      1px 1px 1px 3px;
     border-color:                @border-subtle;
     background-color:            @background-card;
@@ -141,15 +131,15 @@ element selected.normal {
 
 /* Distinct Red Warning Style for Clear All Button (Matches SwayNC Critical Notification) */
 element normal.urgent, element alternate.urgent {
-    background-color:            rgba(248, 113, 113, 0.12);
+    background-color:            @urgent-background;
     text-color:                  @urgent;
     border:                      1px 1px 1px 3px;
     border-color:                @urgent;
 }
 
 element selected.urgent {
-    background-color:            rgba(248, 113, 113, 0.28);
-    text-color:                  #FFFFFF;
+    background-color:            @urgent-selected;
+    text-color:                  @selected-text;
     border:                      1px 1px 1px 4px;
     border-color:                @urgent;
 }
@@ -161,5 +151,4 @@ element-text {
     cursor:                      inherit;
     vertical-align:              0.5;
     horizontal-align:            0.0;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
