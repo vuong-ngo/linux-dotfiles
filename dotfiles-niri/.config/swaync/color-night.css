@@ -1,0 +1,18 @@
+/* Surfaces */
+@define-color glass-base #101010;
+@define-color glass-card #1c1c1c;
+@define-color glass-card-hover #262626;
+@define-color glass-card-active #303030;
+@define-color glass-track #242424;
+@define-color critical-base #271717;
+
+/* Text and borders */
+@define-color text-primary #f3f3f3;
+@define-color text-secondary #aeaeae;
+@define-color text-dim #969696;
+@define-color text-highlight #ffffff;
+@define-color text-on-accent #101010;
+@define-color border-glass #3b3b3b;
+@define-color border-subtle #2a2a2a;
+@define-color accent-glow #c4c4c4;
+@define-color danger #f87171;
