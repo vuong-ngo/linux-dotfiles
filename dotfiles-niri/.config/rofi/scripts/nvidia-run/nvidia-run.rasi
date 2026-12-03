@@ -1,0 +1,9 @@
+@import "../../launcher-layout.rasi"
+
+configuration {
+    modi: "drun";
+    display-drun: "󰍛 NVIDIA GPU";
+}
+
+textbox-prompt-colon { str: "󰍛"; }
+entry { placeholder: "Search NVIDIA apps…"; }
