@@ -36,6 +36,7 @@ ZSH_CUSTOM="$HOME/.config/zsh"
 
 # Clone essential plugins
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-completions.git ${ZSH_CUSTOM}/plugins/zsh-completions
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM}/plugins/zsh-syntax-highlighting
 
 echo -e "\n${GREEN}✅ SUCCESS! Your Zsh machine is ready.${NC}"
