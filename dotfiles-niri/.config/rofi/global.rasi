@@ -1,3 +1,17 @@
-/*****----- Shared Color & Keybind Compatibility -----*****/
-@import "~/.config/rofi/colors.rasi"
-@import "~/.config/rofi/keybinds.rasi"
+@import "colors.rasi"
+@import "keybinds.rasi"
+
+configuration {
+    font: "JetBrainsMono Nerd Font Bold 13px";
+    // Keep the compositor blur within the menu surface on Wayland.
+    click-to-exit: false;
+}
+
+* {
+    power-icon-font: "JetBrainsMono Nerd Font ExtraBold 40px";
+    radius-window: 8px;
+    radius-box: 5px;
+    radius-item: 5px;
+    radius-tag: 4px;
+    background-color: transparent;
+}

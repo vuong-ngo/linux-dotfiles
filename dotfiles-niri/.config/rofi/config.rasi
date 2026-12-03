@@ -1,7 +1,6 @@
-/*****----- Main Rofi Configuration (SwayNC Architectural Style & Compact 10.5 Type) -----*****/
 configuration {
     modi:                       "drun,run,window";
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
+
     show-icons:                 true;
     display-drun:               "󰀻  Apps";
     display-run:                "󰆍  Run";
@@ -10,11 +9,8 @@ configuration {
     window-format:              "{w} · {c} · {t}";
 }
 
-/*****----- Imports -----*****/
-@import                         "~/.config/rofi/colors.rasi"
-@import                         "~/.config/rofi/keybinds.rasi"
+@import "global.rasi"
 
-/*****----- Main Window (Pure 0px Sharp Geometry) -----*****/
 window {
     transparency:               "real";
     location:                   center;
@@ -28,13 +24,12 @@ window {
     margin:                     0px;
     padding:                    0px;
     border:                     1px;
-    border-radius:              0px;
+    border-radius:              @radius-window;
     border-color:               @border-colour;
     background-color:           @background;
     cursor:                     "default";
 }
 
-/*****----- Main Box -----*****/
 mainbox {
     enabled:                    true;
     spacing:                    12px;
@@ -44,14 +39,13 @@ mainbox {
     children:                   [ "inputbar", "listview", "mode-switcher" ];
 }
 
-/*****----- Inputbar (SwayNC Modular Framed Container) -----*****/
 inputbar {
     enabled:                    true;
     spacing:                    12px;
     margin:                     0px;
     padding:                    10px 16px;
     border:                     1px;
-    border-radius:              0px;
+    border-radius:              @radius-box;
     border-color:               @border-subtle;
     background-color:           @background-alt;
     text-color:                 @foreground;
@@ -65,7 +59,6 @@ textbox-prompt-colon {
     background-color:           transparent;
     text-color:                 @accent;
     vertical-align:             0.5;
-    font:                       "JetBrainsMono Nerd Font Bold 12";
 }
 
 entry {
@@ -76,10 +69,8 @@ entry {
     placeholder:                "Search applications, commands, windows...";
     placeholder-color:          @foreground-muted;
     vertical-align:             0.5;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Listview -----*****/
 listview {
     enabled:                    true;
     columns:                    2;
@@ -100,13 +91,12 @@ listview {
     cursor:                     "default";
 }
 
-/*****----- Elements (SwayNC-styled Modular Cards with Accent Edge) -----*****/
 element {
     enabled:                    true;
     spacing:                    12px;
     margin:                     0px;
     padding:                    9px 12px;
-    border-radius:              0px;
+    border-radius:              @radius-item;
     border:                     1px 1px 1px 3px;
     border-color:               @border-subtle;
     background-color:           @background-card;
@@ -143,10 +133,8 @@ element-text {
     cursor:                     inherit;
     vertical-align:             0.5;
     horizontal-align:           0.0;
-    font:                       "JetBrainsMono Nerd Font Bold 10.5";
 }
 
-/*****----- Mode Switcher -----*****/
 mode-switcher {
     enabled:                    true;
     spacing:                    10px;
@@ -157,13 +145,12 @@ mode-switcher {
 
 button {
     padding:                    8px 16px;
-    border-radius:              0px;
+    border-radius:              @radius-tag;
     border:                     1px;
     border-color:               @border-subtle;
     background-color:           @background-alt;
     text-color:                 @foreground-muted;
     cursor:                     pointer;
-    font:                       "JetBrainsMono Nerd Font Bold 10";
 }
 
 button selected {
