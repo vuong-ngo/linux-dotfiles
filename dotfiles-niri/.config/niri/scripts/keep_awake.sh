@@ -8,18 +8,21 @@
 
 LOCK_FILE="/tmp/keep_awake.lock"
 DEFAULT_MINUTES=5
+DISPLAY_OFF_DELAY=30
 
 start_swayidle() {
   local timeout_sec=$(( $1 * 60 ))
-  local sleep_timeout_sec=$(( timeout_sec * 2 ))
+  local sleep_timeout_sec=$(( timeout_sec + DISPLAY_OFF_DELAY ))
 
   pkill -x "swayidle" 2>/dev/null || true
   if command -v swayidle >/dev/null 2>&1; then
+    # The idle command must return before -w can process the DPMS timeout.
     nohup swayidle -w \
-      timeout "$timeout_sec" 'hyprlock' \
+      timeout "$timeout_sec" 'if ! pgrep -u "$(id -u)" -x hyprlock >/dev/null; then hyprlock >/dev/null 2>&1 & fi' \
       timeout "$sleep_timeout_sec" 'niri msg action power-off-monitors' \
       resume 'niri msg action power-on-monitors' \
-      before-sleep 'hyprlock' >/dev/null 2>&1 &
+      before-sleep 'pgrep -u "$(id -u)" -x hyprlock >/dev/null || exec hyprlock' \
+      after-resume 'niri msg action power-on-monitors' >/dev/null 2>&1 &
     disown
   fi
 }
@@ -42,7 +45,7 @@ if [ -f "$LOCK_FILE" ]; then
   notify-send -a "Power" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:keep-awake \
     -i preferences-desktop-screensaver \
-    "Keep Awake" "disabled (auto lock after ${TIMEOUT_MIN} minutes)"
+    "Keep Awake" "disabled (lock after ${TIMEOUT_MIN} min, displays off ${DISPLAY_OFF_DELAY}s later)"
   exit 0
 fi
 
