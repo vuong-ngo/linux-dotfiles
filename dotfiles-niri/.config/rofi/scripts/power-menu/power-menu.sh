@@ -41,7 +41,7 @@ textbox-power-uptime { content: \"$(escape_rasi_string "Uptime: ${uptime_text#up
 fi
 
 chosen=$(printf '%s\n' "$lock" "$sleep_opt" "$hibernate" "$logout" "$reboot" "$shutdown" |
-    rofi -dmenu -no-custom -theme "$theme" -theme-str "$override")
+    rofi -dmenu -no-custom -theme "$theme" -theme-str "$override") || exit 0
 
 case "$chosen" in
     "$lock")

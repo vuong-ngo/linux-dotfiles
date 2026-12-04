@@ -1,13 +1,24 @@
-/*****----- Keybindings Configuration -----*****/
+/* Shared keyboard bindings for every Rofi menu. */
 configuration {
-    kb-row-up:                  "Up,Alt+k";
-    kb-row-down:                "Down,Alt+j";
-    kb-row-left:                "Alt+h";
-    kb-row-right:               "Alt+l";
+    kb-element-next: "";
+    kb-element-prev: "";
+    kb-row-tab: "";
+    kb-mode-next: "Tab,Alt+l,Control+Tab";
+    kb-mode-previous: "ISO_Left_Tab,Alt+h,Control+ISO_Left_Tab";
 
-    kb-accept-entry:            "Return,KP_Enter";
-    kb-cancel:                  "Escape";
+    kb-row-up: "Up,Control+p,Alt+k";
+    kb-row-down: "Down,Control+n,Alt+j";
+    kb-row-left: "Left";
+    kb-row-right: "Right";
+    kb-move-char-back: "Control+b";
+    kb-move-char-forward: "Control+f";
 
-    kb-remove-to-eol:           "Control+Shift+e";
-    kb-remove-char-back:        "BackSpace";
+    kb-accept-entry: "Return,KP_Enter";
+    kb-cancel: "Escape";
+    kb-remove-to-eol: "Control+Shift+e";
+    kb-remove-char-back: "BackSpace";
+
+    /* Clipboard handles these actions; other menus must ignore custom exits. */
+    kb-custom-1: "Alt+p";
+    kb-custom-2: "Alt+d,Alt+x";
 }

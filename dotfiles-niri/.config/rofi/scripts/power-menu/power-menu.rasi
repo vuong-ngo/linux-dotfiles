@@ -3,10 +3,6 @@
 configuration {
     show-icons: false;
     wayland-layer: "top";
-    kb-row-left: "Left,Alt+h";
-    kb-row-right: "Right,Alt+l";
-    kb-move-char-back: "Control+b";
-    kb-move-char-forward: "Control+f";
 }
 
 window {
