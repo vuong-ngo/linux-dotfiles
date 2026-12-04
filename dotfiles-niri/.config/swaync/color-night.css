@@ -1,10 +1,10 @@
 /* Surfaces */
-@define-color glass-base #101010;
-@define-color glass-card #1c1c1c;
-@define-color glass-card-hover #262626;
-@define-color glass-card-active #303030;
-@define-color glass-track #242424;
-@define-color critical-base #271717;
+@define-color glass-base rgba(16, 16, 16, 0.58);
+@define-color glass-card rgba(28, 28, 28, 0.74);
+@define-color glass-card-hover rgba(38, 38, 38, 0.78);
+@define-color glass-card-active rgba(48, 48, 48, 0.82);
+@define-color glass-track rgba(36, 36, 36, 0.78);
+@define-color critical-base rgba(39, 23, 23, 0.83);
 
 /* Text and borders */
 @define-color text-primary #f3f3f3;

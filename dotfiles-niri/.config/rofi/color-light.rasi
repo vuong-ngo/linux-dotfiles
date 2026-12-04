@@ -1,12 +1,12 @@
 * {
     /* Surfaces */
-    background:        rgba(248, 250, 253, 0.77);
+    background:        rgba(248, 250, 253, 0.70);
     background-alt:    rgba(31, 49, 71, 0.05);
     background-card:   rgba(31, 49, 71, 0.04);
     selected:          rgba(10, 111, 158, 0.12);
     urgent-background: rgba(183, 49, 61, 0.07);
     urgent-selected:   rgba(183, 49, 61, 0.15);
-    power-overlay:     rgba(248, 250, 253, 0.61);
+    power-overlay:     rgba(248, 250, 253, 0.54);
     power-button:      rgba(255, 255, 255, 0.46);
     power-button-selected: rgba(255, 255, 255, 0.80);
 

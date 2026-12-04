@@ -1,10 +1,10 @@
 /* Surfaces */
-@define-color glass-base rgba(248, 250, 253, 0.97);
+@define-color glass-base rgba(248, 250, 253, 0.70);
 @define-color glass-card rgba(31, 49, 71, 0.04);
 @define-color glass-card-hover rgba(31, 49, 71, 0.08);
 @define-color glass-card-active rgba(10, 111, 158, 0.12);
 @define-color glass-track rgba(31, 49, 71, 0.09);
-@define-color critical-base rgba(251, 231, 234, 0.98);
+@define-color critical-base rgba(251, 231, 234, 0.88);
 
 /* Text and borders */
 @define-color text-primary #172235;

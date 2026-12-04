@@ -1,5 +1,11 @@
 @import url("colors.css");
 
+window,
+notificationwindow,
+blankwindow {
+  background: transparent;
+}
+
 :root {
   --radius-window: 8px;
   --radius-item: 5px;
