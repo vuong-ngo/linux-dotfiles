@@ -66,3 +66,22 @@ Rofi reloads its configuration each time it opens. After updating the files in
 ```bash
 swaync-client --reload-config --reload-css
 ```
+
+### Launcher and Clipboard tabs
+
+App Launcher keeps Apps / Run / Windows. Clipboard opens History / Pinned.
+Use Tab or Alt+L for the next tab, Shift+Tab or Alt+H for the previous tab.
+Ctrl+N / Ctrl+P and Alt+J / Alt+K move down / up through entries.
+All Rofi menus import the single `rofi/keybinds.rasi` through `global.rasi`.
+Left / Right move between columns; Ctrl+B / Ctrl+F move the text cursor.
+Tab shortcuts switch modes only in menus that have multiple modes.
+
+In Clipboard, Enter copies the selected item, Alt+P pins a history item, and
+Alt+D or Alt+X deletes a history item or removes a pin. Clearing history preserves
+pins. Existing files in `~/.cache/clipboard_pins` remain supported.
+
+Deploy `rofi/keybinds.rasi` and the complete `clipboard-launcher` directory
+alongside the updated app launcher theme. The clipboard manager requires Python 3,
+`cliphist` and `wl-copy`. History displays the latest 50 entries. Each backend
+invocation reuses its history listing when pinning, and subprocesses have a
+5-second timeout. Copying does not wait for the background clipboard owner to exit.
