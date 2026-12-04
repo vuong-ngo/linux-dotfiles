@@ -1,5 +1,5 @@
 {
-  "$schema": "/etc/swaync/config.schema.json",
+  "$schema": "/etc/xdg/swaync/configSchema.json",
   "positionX": "right",
   "positionY": "top",
   "control-center-positionX": "right",
@@ -10,8 +10,7 @@
   "control-center-margin-right": 15,
   "control-center-margin-bottom": 15,
   "notification-window-width": 340,
-  "notification-icon-size": 32,
-  "transition-length": 250,
+  "transition-time": 250,
   "timeout": 3,
   "timeout-low": 2,
   "timeout-critical": 5,
@@ -44,31 +43,28 @@
           "label": "󰀝 Airplane",
           "type": "toggle",
           "command": "bash ~/.config/niri/scripts/airplane_mode.sh",
-          "update-command": "sh -c 'nmcli radio wifi | grep -q \"disabled\" && echo true || echo false'",
-          "interval": 10
+          "update-command": "sh -c 'nmcli radio wifi | grep -q \"disabled\" && echo true || echo false'"
         },
         {
           "label": "󰛨 Night Light",
           "type": "toggle",
           "command": "bash -c '~/.config/niri/scripts/night_light.sh'",
-          "update-command": "pgrep -x wlsunset > /dev/null && echo true || echo false",
-          "interval": 10
+          "update-command": "pgrep -x wlsunset > /dev/null && echo true || echo false"
         },
         {
           "label": "󰌪 Power Saver",
           "type": "toggle",
           "command": "bash -c '~/.config/niri/scripts/power_saved.sh'",
-          "update-command": "sh -c '[ -f /tmp/niri_power_save_active ] && echo true || echo false'",
-          "interval": 10
+          "update-command": "sh -c '[ -f /tmp/niri_power_save_active ] && echo true || echo false'"
         },
         {
           "label": "󰈈 Keep Awake",
           "type": "toggle",
           "command": "bash -c '~/.config/niri/scripts/keep_awake.sh'",
-          "update-command": "sh -c '[ -f /tmp/keep_awake.lock ] && echo true || echo false'",
-          "interval": 10
+          "update-command": "sh -c '[ -f /tmp/keep_awake.lock ] && echo true || echo false'"
         }
-      ]
+      ],
+      "buttons-per-row": 4
     }
   },
   "scripts": {
