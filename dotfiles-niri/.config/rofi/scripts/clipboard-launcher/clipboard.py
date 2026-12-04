@@ -93,7 +93,7 @@ def act(mode, event, info):
         run('cliphist', 'wipe')
         history.cache_clear()
         notify('History cleared; pinned items preserved', 'edit-clear')
-        return False
+        return True
     if mode == 'history' and re.fullmatch(r'history:\d+', info):
         ident = info.split(':', 1)[1]
         if event == '11':
