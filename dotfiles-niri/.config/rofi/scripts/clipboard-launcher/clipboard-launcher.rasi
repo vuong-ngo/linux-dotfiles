@@ -1,5 +1,5 @@
 configuration {
-    show-icons:                 false;
+    show-icons:                 true;
 }
 
 @import "../../global.rasi"
@@ -29,7 +29,7 @@ mainbox {
     margin:                      0px;
     padding:                     0px;
     background-color:            transparent;
-    children:                    [ "inputbar", "message", "listview" ];
+    children:                    [ "inputbar", "message", "listview", "mode-switcher" ];
 }
 
 inputbar {
@@ -151,4 +151,24 @@ element-text {
     cursor:                      inherit;
     vertical-align:              0.5;
     horizontal-align:            0.0;
+}
+
+element-icon {
+    size: 20px;
+    background-color: transparent;
+    cursor: inherit;
+}
+mode-switcher { spacing: 8px; }
+button {
+    padding: 8px;
+    border: 1px;
+    border-color: @border-subtle;
+    border-radius: @radius-tag;
+    background-color: @background-alt;
+    text-color: @foreground-muted;
+}
+button selected {
+    background-color: @selected;
+    text-color: @selected-text;
+    border-color: @border-highlight;
 }

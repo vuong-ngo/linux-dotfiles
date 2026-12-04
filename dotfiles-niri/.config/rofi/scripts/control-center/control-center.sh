@@ -140,7 +140,7 @@ main() {
             bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/wallpaper-picker/wallpaper-picker.sh"
             ;;
         *"Clipboard History"*)
-            bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/clipboard-manager/clipboard-manager.sh"
+            bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/clipboard-launcher/clipboard-launcher.sh"
             ;;
         *"System Power Menu"*)
             bash "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/power-menu/power-menu.sh"

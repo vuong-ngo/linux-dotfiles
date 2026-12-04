@@ -19,7 +19,7 @@ binds {
     Mod+A            hotkey-overlay-title="Open Application Launcher (Rofi)"  { spawn-sh "$HOME/.config/rofi/scripts/app-launcher/app-launcher.sh"; }
     Mod+Shift+A      hotkey-overlay-title="Open GPU App Launcher (NVIDIA)"    { spawn-sh "$HOME/.config/rofi/scripts/nvidia-launcher/nvidia-launcher.sh"; }
 
-    Mod+V            hotkey-overlay-title="Clipboard Manager (Rofi)"          { spawn-sh "$HOME/.config/rofi/scripts/clipboard-manager/clipboard-manager.sh"; }
+    Mod+V            hotkey-overlay-title="Clipboard Manager (Rofi)"          { spawn-sh "$HOME/.config/rofi/scripts/clipboard-launcher/clipboard-launcher.sh"; }
     Mod+N            hotkey-overlay-title="Toggle Notification Center"        { spawn "swaync-client" "-t" "-sw"; }
     Mod+B            hotkey-overlay-title="Toggle Status Bar (Waybar)"        { spawn-sh "if pgrep -x waybar > /dev/null; then pkill waybar; else waybar & disown; fi"; }
 
