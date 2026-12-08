@@ -1,7 +1,7 @@
 @import "global.rasi"
 
 configuration {
-    font: "JetBrainsMono Nerd Font Bold 14px";
+    font: "JetBrainsMono Nerd Font ExtraBold 11";
     show-icons: true;
     drun-display-format: "{name}";
 }
@@ -10,7 +10,7 @@ window {
     transparency: "real";
     location: center;
     anchor: center;
-    width: calc((100% - 32px) min 1040px);
+    width: calc((100% - 32px) min 720px);
     border: 1px;
     border-radius: @radius-window;
     border-color: @border-colour;
@@ -18,44 +18,41 @@ window {
 }
 
 mainbox {
-    orientation: horizontal;
-    spacing: 0px;
-    children: [ box-sidebar, box-results ];
-}
-
-box-sidebar {
     orientation: vertical;
-    spacing: 10px;
-    padding: 18px;
-    background-color: @background-alt;
-    background-image: url("/home/ngoducvuong/.cache/current_wallpaper", height);
-    children: [ inputbar, box-sidebar-space ];
+    spacing: 0px;
+    children: [ box-header, box-results ];
 }
 
-box-sidebar-space {
-    expand: true;
+box-header {
+    orientation: vertical;
+    expand: false;
+    padding: 14px 16px 96px 16px;
+    background-color: @background-alt;
+    background-image: url("~/.cache/current_wallpaper", width);
+    children: [ inputbar ];
 }
 
 box-results {
     orientation: vertical;
-    padding: 16px;
+    spacing: 10px;
+    padding: 14px;
     children: [ listview ];
 }
 
 inputbar {
-    spacing: 8px;
-    padding: 10px 12px;
+    spacing: 6px;
+    padding: 7px 11px;
     border: 1px;
     border-radius: @radius-box;
     border-color: @border-subtle;
-    background-color: @background-alt;
+    background-color: @background;
     text-color: @foreground;
     children: [ textbox-prompt-colon, entry ];
 }
 
 textbox-prompt-colon {
     expand: false;
-    str: "󰍉";
+    str: "󰍉 ";
     text-color: @accent;
     vertical-align: 0.5;
 }
@@ -69,16 +66,17 @@ entry {
 }
 
 listview {
-    columns: 1;
-    lines: 8;
+    columns: 2;
+    lines: 6;
     spacing: 4px;
     fixed-height: true;
+    fixed-columns: true;
     scrollbar: false;
 }
 
 element {
     spacing: 10px;
-    padding: 9px 12px;
+    padding: 8px 11px;
     border: 1px;
     border-color: transparent;
     border-radius: @radius-item;
@@ -93,7 +91,7 @@ element selected.normal {
 }
 
 element-icon {
-    size: 28px;
+    size: 26px;
     cursor: inherit;
 }
 
@@ -105,11 +103,11 @@ element-text {
 }
 
 mode-switcher {
-    spacing: 6px;
+    spacing: 8px;
 }
 
 button {
-    padding: 8px 7px;
+    padding: 8px 12px;
     border: 1px;
     border-radius: @radius-tag;
     border-color: @border-subtle;
@@ -123,4 +121,3 @@ button selected {
     border-color: @border-highlight;
     text-color: @selected-text;
 }
-

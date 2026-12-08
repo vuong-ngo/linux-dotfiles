@@ -3,13 +3,13 @@ configuration {
     kb-element-next: "";
     kb-element-prev: "";
     kb-row-tab: "";
-    kb-mode-next: "Tab,Alt+l,Control+Tab";
-    kb-mode-previous: "ISO_Left_Tab,Alt+h,Control+ISO_Left_Tab";
+    kb-mode-next: "Tab,Control+Tab";
+    kb-mode-previous: "ISO_Left_Tab,Control+ISO_Left_Tab";
 
     kb-row-up: "Up,Control+p,Alt+k";
     kb-row-down: "Down,Control+n,Alt+j";
-    kb-row-left: "Left";
-    kb-row-right: "Right";
+    kb-row-left: "Left,Alt+h";
+    kb-row-right: "Right,Alt+l";
     kb-move-char-back: "Control+b";
     kb-move-char-forward: "Control+f";
 

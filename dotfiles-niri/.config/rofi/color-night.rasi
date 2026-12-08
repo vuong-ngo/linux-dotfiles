@@ -1,6 +1,6 @@
 * {
     /* Surfaces */
-    background:        rgba(16, 16, 16, 0.66);
+    background:        rgba(16, 16, 16, 0.90);
     background-alt:    rgba(24, 24, 24, 0.72);
     background-card:   rgba(33, 33, 33, 0.55);
     selected:          rgba(52, 52, 52, 0.85);

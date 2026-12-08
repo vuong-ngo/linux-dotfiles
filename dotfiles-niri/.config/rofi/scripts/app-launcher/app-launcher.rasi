@@ -2,12 +2,12 @@
 
 configuration {
     modi: "drun,run,window";
-    display-drun: "󰀻 Apps";
-    display-run: "󰆍 Run";
-    display-window: "󰖯 Windows";
+    display-drun: "󰀻  Apps";
+    display-run: "󰆍  Run";
+    display-window: "󰖯  Windows";
     window-format: "{w} · {c} · {t}";
 }
 
-box-sidebar {
-    children: [ inputbar, box-sidebar-space, mode-switcher ];
+box-results {
+    children: [ listview, mode-switcher ];
 }

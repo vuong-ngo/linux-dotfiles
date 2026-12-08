@@ -2,9 +2,8 @@
 @import "keybinds.rasi"
 
 configuration {
-    font: "JetBrainsMono Nerd Font Bold 13px";
-    // Keep the compositor blur within the menu surface on Wayland.
-    click-to-exit: false;
+    font: "JetBrainsMono Nerd Font ExtraBold 11";
+    click-to-exit: true;
 }
 
 * {
