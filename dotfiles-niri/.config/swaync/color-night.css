@@ -1,5 +1,5 @@
 /* Surfaces */
-@define-color glass-base rgba(16, 16, 16, 0.58);
+@define-color glass-base rgba(16, 16, 16, 0.90);
 @define-color glass-card rgba(28, 28, 28, 0.74);
 @define-color glass-card-hover rgba(38, 38, 38, 0.78);
 @define-color glass-card-active rgba(48, 48, 48, 0.82);

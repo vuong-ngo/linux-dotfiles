@@ -1,13 +1,13 @@
 {
   "$schema": "/etc/xdg/swaync/configSchema.json",
-  "layer-shell-cover-screen": false,
+  "layer-shell-cover-screen": true,
   "positionX": "right",
   "positionY": "top",
   "control-center-positionX": "right",
   "control-center-positionY": "bottom",
   "control-center-width": 480,
-  "control-center-height": 820,
-  "control-center-margin-top": 0,
+  "control-center-height": 900,
+  "control-center-margin-top": 15,
   "control-center-margin-right": 15,
   "control-center-margin-bottom": 15,
   "notification-window-width": 340,
@@ -21,8 +21,10 @@
   "script-fail-notify": false,
   "widgets": [
     "title",
+    "volume",
     "backlight",
     "buttons-grid",
+    "mpris",
     "dnd",
     "notifications"
   ],
@@ -32,11 +34,20 @@
       "clear-all-button": true,
       "button-text": "󰎟 Clear All"
     },
-    "dnd": {
-      "text": "󰍶 Do Not Disturb"
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": false
     },
     "backlight": {
       "label": "󰃠"
+    },
+    "mpris": {
+      "show-album-art": "when-available",
+      "autohide": true,
+      "loop-carousel": true
+    },
+    "dnd": {
+      "text": "󰍶 Do Not Disturb"
     },
     "buttons-grid": {
       "actions": [

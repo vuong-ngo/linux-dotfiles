@@ -207,14 +207,6 @@ layer-rule {
     shadow { off; }
 }
 
-layer-rule {
-    match namespace="^rofi$"
-    background-effect {
-        blur true
-        xray false
-    }
-}
-
 // Standard menus have rounded corners. The fullscreen Power Menu uses the top layer.
 layer-rule {
     match namespace="^rofi$" layer="overlay"
