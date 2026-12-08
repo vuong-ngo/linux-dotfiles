@@ -30,6 +30,13 @@ function chpwd() {
 # ------------------------------------------------------------
 # 3. ADVANCED TAB COMPLETION & CACHING
 # ------------------------------------------------------------
+ZSH_PLUGIN_DIR="${HOME}/.config/zsh/plugins"
+
+# Extra Tab completions (must be added to fpath before compinit)
+if [[ -d "$ZSH_PLUGIN_DIR/zsh-completions/src" ]]; then
+    fpath=("$ZSH_PLUGIN_DIR/zsh-completions/src" $fpath)
+fi
+
 autoload -Uz compinit
 # Regenerate compdump cache only once per day for instant terminal startup
 if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
@@ -229,16 +236,8 @@ fi
 # ------------------------------------------------------------
 # 10. PLUGINS (Autosuggestions & Syntax Highlighting)
 # ------------------------------------------------------------
-ZSH_PLUGIN_DIR="${HOME}/.config/zsh/plugins"
-
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086' # Ghost text color
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion) # Suggest from history first, then completion
-
-# Extra Tab completions (before compinit)
-if [[ -d "$ZSH_PLUGIN_DIR/zsh-completions/src" ]]; then
-    fpath=("$ZSH_PLUGIN_DIR/zsh-completions/src" $fpath)
-fi
-autoload -Uz compinit && compinit
 
 # Inline autosuggestions
 if [[ -f "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
