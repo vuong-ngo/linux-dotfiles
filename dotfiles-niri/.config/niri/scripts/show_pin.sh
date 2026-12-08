@@ -29,7 +29,7 @@ MSG="󰁹 Battery: ${CAP}% (${STATUS})"
 if [ -t 1 ]; then
   echo "$MSG"
 else
-  notify-send -a "Battery" -u normal -t 2000 \
+  notify-send -e -a "Battery" -u normal -t 2000 \
     -i "$ICON" \
     -h string:x-canonical-private-synchronous:battery \
     "Power Status" "$MSG"

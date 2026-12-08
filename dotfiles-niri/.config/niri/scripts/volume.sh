@@ -54,34 +54,33 @@ mic)
   ;;
 esac
 
-VOLUME=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2 * 100)}')
-IS_MUTED=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | grep -o "MUTED")
-IS_MIC_MUTED=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null | grep -o "MUTED")
-
 if [[ "$1" == "mic" ]]; then
-  if [ -z "$IS_MIC_MUTED" ]; then
-    notify-send -a "Audio" -t 1200 \
+  MIC_STATE=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null || true)
+  if [[ "$MIC_STATE" != *MUTED* ]]; then
+    notify-send -e -a "Audio" -t 1200 \
       -h string:x-canonical-private-synchronous:audio-mic \
       -i microphone-sensitivity-high "Microphone" "Unmuted"
   else
-    notify-send -a "Audio" -t 1200 \
+    notify-send -e -a "Audio" -t 1200 \
       -h string:x-canonical-private-synchronous:audio-mic \
       -i microphone-sensitivity-muted "Microphone" "Muted"
   fi
 else
-  if [ -n "$IS_MUTED" ]; then
-    notify-send -a "Audio" -t 1200 \
+  SINK_STATE=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || true)
+  if [[ "$SINK_STATE" == *MUTED* ]]; then
+    notify-send -e -a "Audio" -t 1200 \
       -h string:x-canonical-private-synchronous:audio-volume \
       -h int:value:0 \
       -i audio-volume-muted "Volume" "Muted"
   else
+    VOLUME=$(awk '{print int($2 * 100)}' <<<"$SINK_STATE")
     ICON="audio-volume-high"
     if [ "$VOLUME" -le 30 ]; then
       ICON="audio-volume-low"
     elif [ "$VOLUME" -le 70 ]; then
       ICON="audio-volume-medium"
     fi
-    notify-send -a "Audio" -t 1200 \
+    notify-send -e -a "Audio" -t 1200 \
       -h string:x-canonical-private-synchronous:audio-volume \
       -h int:value:"$VOLUME" \
       -i "$ICON" "Volume" "${VOLUME}%"

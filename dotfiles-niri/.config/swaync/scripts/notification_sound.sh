@@ -4,13 +4,15 @@
 # Plays clean notification sound on receiving alerts
 # ============================================================
 
+# Skip system OSD / internal notifications before spawning any subprocess
+case "${SWAYNC_APP_NAME:-}" in
+    swaync|Audio|Display|Battery|Network|Power|Niri|Clipboard|Wallpaper)
+        exit 0
+        ;;
+esac
+
 # Do not play if Do Not Disturb (DND) is active
 if [[ "$(swaync-client -D 2>/dev/null)" == "true" ]]; then
-    exit 0
-fi
-
-# Prevent loops if SwayNC itself sends internal alerts
-if [[ "${SWAYNC_APP_NAME:-}" == "swaync" ]]; then
     exit 0
 fi
 

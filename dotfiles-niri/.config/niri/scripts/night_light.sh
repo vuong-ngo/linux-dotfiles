@@ -29,13 +29,13 @@ TEMP=4500
 
 if pgrep -x "wlsunset" >/dev/null; then
   pkill -x wlsunset
-  notify-send -a "Display" -u normal -t 2000 \
+  notify-send -e -a "Display" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:night-light \
     -i display-brightness-symbolic \
     "Night Light" "Off (Standard Color)"
 else
   wlsunset -T $TEMP >/dev/null 2>&1 &
-  notify-send -a "Display" -u normal -t 2000 \
+  notify-send -e -a "Display" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:night-light \
     -i weather-clear-night-symbolic \
     "Night Light" "On (${TEMP}K Warm Color)"

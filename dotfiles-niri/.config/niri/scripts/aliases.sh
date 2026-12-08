@@ -15,8 +15,8 @@ alias script-volume="bash ~/.config/niri/scripts/volume.sh"
 alias script-pin="bash ~/.config/niri/scripts/show_pin.sh"
 
 # Rofi UI Scripts Shortcuts
-alias script-wall="bash ~/.config/rofi/scripts/wallpaper-picker/wallpaper-picker.sh"
-alias script-powermenu="bash ~/.config/rofi/scripts/power-menu/power-menu.sh"
+alias script-wall="bash ~/.config/rofi/scripts/wallpaper-launcher/wallpaper-launcher.sh"
+alias script-powermenu="bash ~/.config/rofi/scripts/power-launcher/power-launcher.sh"
 alias script-clip="bash ~/.config/rofi/scripts/clipboard-launcher/clipboard-launcher.sh"
 
 # Terminal Utilities

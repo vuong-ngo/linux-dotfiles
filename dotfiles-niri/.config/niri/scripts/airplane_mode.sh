@@ -32,7 +32,7 @@ if [[ "$WIFI_STATE" == "enabled" && "$RFKILL_BLOCKED" -eq 0 ]]; then
   nmcli radio all off
   rfkill block all 2>/dev/null || true
 
-  notify-send -a "Network" -u normal -t 2000 \
+  notify-send -e -a "Network" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:airplane-mode \
     -i airplane-mode-symbolic \
     "Airplane Mode" "Enabled (All radios off)"
@@ -42,7 +42,7 @@ else
   sleep 0.2
   nmcli radio all on
 
-  notify-send -a "Network" -u normal -t 2000 \
+  notify-send -e -a "Network" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:airplane-mode \
     -i network-wireless-signal-excellent-symbolic \
     "Airplane Mode" "Disabled (All radios on)"

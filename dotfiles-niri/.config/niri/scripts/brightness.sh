@@ -54,7 +54,7 @@ esac
 
 CURRENT=$(brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d '%')
 
-notify-send -a "Display" -t 1200 \
+notify-send -e -a "Display" -t 1200 \
   -h string:x-canonical-private-synchronous:display-brightness \
   -h int:value:"$CURRENT" \
   -i display-brightness-symbolic \

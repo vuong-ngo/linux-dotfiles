@@ -68,8 +68,15 @@
       "buttons-per-row": 4
     }
   },
+  "notification-visibility": {
+    "system-osd": {
+      "state": "transient",
+      "app-name": "^(Audio|Display|Battery|Network|Power|Niri|Clipboard|Wallpaper)$"
+    }
+  },
   "scripts": {
     "notification-sound": {
+      "app-name": "^(?!(Audio|Display|Battery|Network|Power|Niri|Clipboard|Wallpaper|swaync)$).*$",
       "exec": "bash ~/.config/swaync/scripts/notification_sound.sh",
       "run-on": "receive"
     }

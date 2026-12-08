@@ -42,7 +42,7 @@ if [ -f "$LOCK_FILE" ]; then
   rm -f "$LOCK_FILE"
   start_swayidle "$TIMEOUT_MIN"
 
-  notify-send -a "Power" -u normal -t 2000 \
+  notify-send -e -a "Power" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:keep-awake \
     -i preferences-desktop-screensaver \
     "Keep Awake" "disabled (lock after ${TIMEOUT_MIN} min, displays off ${DISPLAY_OFF_DELAY}s later)"
@@ -53,7 +53,7 @@ fi
 touch "$LOCK_FILE"
 pkill -x "swayidle" 2>/dev/null || true
 
-notify-send -a "Power" -u normal -t 2000 \
+notify-send -e -a "Power" -u normal -t 2000 \
   -h string:x-canonical-private-synchronous:keep-awake \
   -i display-brightness \
   "Keep Awake" "enabled (screen always on)"

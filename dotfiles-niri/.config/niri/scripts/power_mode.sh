@@ -42,7 +42,7 @@ fi
 
 powerprofilesctl set "$TARGET_MODE" 2>/dev/null || true
 
-notify-send -a "Power" -u normal -t 2000 \
+notify-send -e -a "Power" -u normal -t 2000 \
   -h string:x-canonical-private-synchronous:power-profile \
   -i speedometer-symbolic \
   "Power Profile" "Switched to ${TARGET_MODE^}"

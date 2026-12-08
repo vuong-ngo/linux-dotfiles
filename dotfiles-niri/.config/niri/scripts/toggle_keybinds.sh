@@ -33,13 +33,13 @@ ACTIVE="$DIR/keybinds.kdl"
 
 if [ "$(readlink "$ACTIVE")" = "$OFF" ]; then
   ln -sf "$ON" "$ACTIVE"
-  notify-send -a "Niri" -u normal -t 1500 \
+  notify-send -e -a "Niri" -u normal -t 1500 \
     -h string:x-canonical-private-synchronous:niri-keybinds \
     -i input-keyboard-symbolic \
     "Keybindings" "Normal Mode (Enabled)"
 else
   ln -sf "$OFF" "$ACTIVE"
-  notify-send -a "Niri" -u normal -t 1500 \
+  notify-send -e -a "Niri" -u normal -t 1500 \
     -h string:x-canonical-private-synchronous:niri-keybinds \
     -i input-keyboard-symbolic \
     "Keybindings" "Passthrough Mode (Disabled)"

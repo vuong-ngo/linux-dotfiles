@@ -34,7 +34,7 @@ if [ -f "$LOCK_FILE" ]; then
   powerprofilesctl set balanced 2>/dev/null || true
   brightnessctl set 80% 2>/dev/null || true
 
-  notify-send -a "Power" -u normal -t 2000 \
+  notify-send -e -a "Power" -u normal -t 2000 \
     -h string:x-canonical-private-synchronous:power-saver \
     -i battery-full-symbolic \
     "Power Saver" "Restored (Balanced / 80% Brightness)"
@@ -45,7 +45,7 @@ touch "$LOCK_FILE"
 powerprofilesctl set power-saver 2>/dev/null || true
 brightnessctl set 20% 2>/dev/null || true
 
-notify-send -a "Power" -u normal -t 2000 \
+notify-send -e -a "Power" -u normal -t 2000 \
   -h string:x-canonical-private-synchronous:power-saver \
   -i battery-caution-symbolic \
   "Power Saver" "Active (Power Saver / 20% Brightness)"
