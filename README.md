@@ -43,8 +43,8 @@ linux-dotfiles/
 │   └── .config/
 │       ├── hypr/                          # Hyprlock screen locker configuration
 │       ├── niri/                          # Niri compositor config & helper scripts
-│       ├── rofi/                          # Rofi menus (Clipboard, Power, Wallpaper)
-│       └── swaync/                        # Sway Notification Center styles
+│       ├── rofi/                          # Rofi launchers (App, NVIDIA, Clipboard, Power, Wallpaper)
+│       └── swaync/                        # Sway Notification Center (Volume, Backlight, MPRIS, DND)
 └── install-arch/                          # Automated Arch Linux installer scripts
     ├── README.md                          # Installer scripts guide & manifest
     ├── install_grub.sh                    # UEFI GRUB bootloader installer & verifier
@@ -87,9 +87,10 @@ linux-dotfiles/
 - **Zero Typing Interference**: Pane operations use the Prefix key (`Ctrl+a`), while fast window switching uses `Alt + Shift + H / L`.
 - **Custom Dual-Tone Status Bar**: Top-anchored graphite bar showing active mode (`NORMAL`, `PREFIX`, `VISUAL`), session badge, and Bufferline-style window tabs.
 
-### 5. Rofi Rasi Modules (`dotfiles-niri/.config/rofi`)
-- **Clipboard Manager**: Integrated `cliphist` manager with permanent pinning (`Alt+P`), item deletion/unpinning (`Alt+D` / `Alt+X`), and `Clear All History`.
-- **Power Menu & Wallpaper Picker**: Minimalist launchers for lock/suspend/reboot/poweroff and live wallpaper switching with `swaybg`.
+### 5. Rofi Launchers (`dotfiles-niri/.config/rofi`)
+- **App & NVIDIA Launchers (`app-launcher`, `nvidia-launcher`)**: Top wallpaper banner + 2-column app grid, unified `JetBrainsMono Nerd Font`, click-outside-to-close, `Tab`/`Shift+Tab` tab switching, and `Alt+H/J/K/L` 4-way navigation.
+- **Clipboard Launcher (`clipboard-launcher`)**: Text-only `cliphist` manager (capped at 50 items in `autostart.kdl`) with permanent pinning (`Alt+P`), item deletion/unpinning (`Alt+D` / `Alt+X`), and `Clear all history`.
+- **Power & Wallpaper Launchers (`power-launcher`, `wallpaper-launcher`)**: Minimalist launchers for lock/suspend/hibernate/logout/reboot/poweroff and live wallpaper switching with `swaybg`.
 
 ---
 
@@ -98,11 +99,13 @@ linux-dotfiles/
 ### 🖥️ Niri Window Manager
 | Shortcut | Action |
 | :--- | :--- |
-| `Super + Return` | Open Terminal |
-| `Super + D` / `Super + Space` | Launch Rofi Application Menu |
-| `Super + V` | Open Rofi Clipboard Manager |
-| `Super + X` | Open Rofi Power Menu |
-| `Super + W` | Open Rofi Wallpaper Picker |
+| `Super + Return` | Open Terminal (`kitty --single-instance`) |
+| `Super + A` | Launch Rofi App Launcher |
+| `Super + Shift + A` | Launch Rofi NVIDIA GPU App Launcher (`prime-run`) |
+| `Super + V` | Open Rofi Clipboard Launcher |
+| `Super + N` | Toggle SwayNC Notification Center |
+| `Super + Ctrl + Alt + Pause` | Open Rofi Power Launcher |
+| `Super + Ctrl + Alt + Insert` | Open Rofi Wallpaper Launcher |
 | `Super + Q` | Close Active Window |
 | `Super + H / J / K / L` | Move Window Focus (Left / Down / Up / Right) |
 | `Super + Shift + H / J / K / L` | Move Window Position |
