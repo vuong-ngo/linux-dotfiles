@@ -1,0 +1,98 @@
+configuration {
+    show-icons:                 true;
+}
+
+@import "../../global.rasi"
+
+window {
+    transparency:               "real";
+    location:                   south;
+    anchor:                     south;
+    width:                      1440px;
+    height:                     310px;
+    y-offset:                   -24px;
+    border:                     1px;
+    border-radius:              @radius-window;
+    border-color:               @border-colour;
+    background-color:           @background;
+    padding:                    14px;
+}
+
+mainbox {
+    spacing:                    10px;
+    children:                   [ "inputbar", "listview" ];
+}
+
+inputbar {
+    spacing:                    10px;
+    padding:                    8px 14px;
+    border:                     1px;
+    border-radius:              @radius-box;
+    border-color:               @border-subtle;
+    background-color:           @background-alt;
+    text-color:                 @foreground;
+    children:                   [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+    expand:                     false;
+    str:                        "󰸉 ";
+    text-color:                 @accent;
+    vertical-align:             0.5;
+}
+
+entry {
+    text-color:                 inherit;
+    cursor:                     text;
+    placeholder:                "Filter wallpapers...";
+    placeholder-color:          @foreground-muted;
+    vertical-align:             0.5;
+}
+
+listview {
+    expand:                     false;
+    columns:                    6;
+    lines:                      1;
+    scrollbar:                  false;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    12px;
+    text-color:                 @foreground;
+}
+
+element {
+    orientation:                vertical;
+    spacing:                    6px;
+    padding:                    8px;
+    border-radius:              @radius-item;
+    border:                     1px 1px 1px 3px;
+    border-color:               @border-subtle;
+    background-color:           @background-card;
+    text-color:                 @foreground;
+    cursor:                     pointer;
+}
+
+element normal.normal, element alternate.normal {
+    background-color:           @background-card;
+    text-color:                 @foreground;
+}
+
+element selected.normal {
+    background-color:           @selected;
+    text-color:                 @selected-text;
+    border:                     1px 1px 1px 4px;
+    border-color:               @border-highlight;
+}
+
+element-icon {
+    size:                       170px;
+    cursor:                     inherit;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    border-radius:              @radius-tag;
+}
+
+element-text {
+    text-color:                 inherit;
+    horizontal-align:           0.5;
+}

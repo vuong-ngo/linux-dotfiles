@@ -1,6 +1,5 @@
 configuration {
     modi:                       "drun,run,window";
-
     show-icons:                 true;
     display-drun:               "󰀻  Apps";
     display-run:                "󰆍  Run";
@@ -15,34 +14,21 @@ window {
     transparency:               "real";
     location:                   center;
     anchor:                     center;
-    fullscreen:                 false;
     width:                      680px;
-    x-offset:                   0px;
-    y-offset:                   0px;
-
-    enabled:                    true;
-    margin:                     0px;
-    padding:                    0px;
     border:                     1px;
     border-radius:              @radius-window;
     border-color:               @border-colour;
     background-color:           @background;
-    cursor:                     "default";
 }
 
 mainbox {
-    enabled:                    true;
     spacing:                    12px;
-    margin:                     0px;
     padding:                    20px;
-    background-color:           transparent;
     children:                   [ "inputbar", "listview", "mode-switcher" ];
 }
 
 inputbar {
-    enabled:                    true;
     spacing:                    12px;
-    margin:                     0px;
     padding:                    10px 16px;
     border:                     1px;
     border-radius:              @radius-box;
@@ -53,17 +39,13 @@ inputbar {
 }
 
 textbox-prompt-colon {
-    enabled:                    true;
     expand:                     false;
     str:                        "󰍉 ";
-    background-color:           transparent;
     text-color:                 @accent;
     vertical-align:             0.5;
 }
 
 entry {
-    enabled:                    true;
-    background-color:           transparent;
     text-color:                 inherit;
     cursor:                     text;
     placeholder:                "Search applications, commands, windows...";
@@ -72,29 +54,18 @@ entry {
 }
 
 listview {
-    enabled:                    true;
     columns:                    2;
     lines:                      6;
-    cycle:                      true;
-    dynamic:                    true;
     scrollbar:                  false;
-    layout:                     vertical;
-    reverse:                    false;
     fixed-height:               true;
     fixed-columns:              true;
-
     spacing:                    7px;
-    margin:                     0px;
     padding:                    4px 0px;
-    background-color:           transparent;
     text-color:                 @foreground;
-    cursor:                     "default";
 }
 
 element {
-    enabled:                    true;
     spacing:                    12px;
-    margin:                     0px;
     padding:                    9px 12px;
     border-radius:              @radius-item;
     border:                     1px 1px 1px 3px;
@@ -107,8 +78,6 @@ element {
 element normal.normal, element alternate.normal {
     background-color:           @background-card;
     text-color:                 @foreground;
-    border:                     1px 1px 1px 3px;
-    border-color:               @border-subtle;
 }
 
 element selected.normal {
@@ -119,7 +88,6 @@ element selected.normal {
 }
 
 element-icon {
-    background-color:           transparent;
     text-color:                 inherit;
     size:                       26px;
     cursor:                     inherit;
@@ -127,7 +95,6 @@ element-icon {
 }
 
 element-text {
-    background-color:           transparent;
     text-color:                 inherit;
     highlight:                  inherit;
     cursor:                     inherit;
@@ -136,11 +103,8 @@ element-text {
 }
 
 mode-switcher {
-    enabled:                    true;
     spacing:                    10px;
     margin:                     4px 0px 0px 0px;
-    padding:                    0px;
-    background-color:           transparent;
 }
 
 button {

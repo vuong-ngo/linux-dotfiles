@@ -9,7 +9,7 @@ set -euo pipefail
 
 WALL_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/wallpapers"
 LOCK_BG="$HOME/.cache/current_wallpaper"
-THEME="$HOME/.config/rofi/scripts/wallpaper-picker/wallpaper-picker.rasi"
+THEME="$HOME/.config/rofi/scripts/wallpaper-launcher/wallpaper-launcher.rasi"
 
 if [ ! -d "$WALL_DIR" ]; then
     notify-send -a "Wallpaper" -u normal -t 3000 -i dialog-error-symbolic "Wallpaper Error" "Directory not found: $WALL_DIR"
@@ -57,7 +57,7 @@ ln -sf "$FULL_PATH" "$LOCK_BG"
 if command -v swaybg >/dev/null 2>&1; then
     pkill swaybg || true
     swaybg -i "$FULL_PATH" -m fill &
-    notify-send -a "Wallpaper" -u normal -t 2000 \
+    notify-send -e -a "Wallpaper" -u normal -t 2000 \
         -h string:x-canonical-private-synchronous:wallpaper \
         -i preferences-desktop-wallpaper \
         "Wallpaper" "Applied: $selected_name"

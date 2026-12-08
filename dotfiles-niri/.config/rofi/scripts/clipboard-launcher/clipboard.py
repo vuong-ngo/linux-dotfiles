@@ -27,16 +27,8 @@ def header(key, value):
     print(f'\0{key}\x1f{value}')
 
 
-def row(text, identity, icon, meta=''):
-    print(f'{clean(text)}\0info\x1f{identity}\x1ficon\x1f{icon}\x1fmeta\x1f{clean(meta)}')
-
-
-def icon_for(text):
-    if re.search(r'\[\[.*binary data', text):
-        return 'image-x-generic' if re.search(r'\b(png|jpg|jpeg|webp|gif)\b', text, re.I) else 'application-octet-stream'
-    if re.match(r'https?://', text.strip()):
-        return 'web-browser'
-    return 'text-x-generic'
+def row(text, identity, meta=''):
+    print(f'{clean(text)}\0info\x1f{identity}\x1fmeta\x1f{clean(meta)}')
 
 
 @lru_cache(maxsize=1)
@@ -67,20 +59,20 @@ def render(mode, error=None):
                                else 'Enter: Copy · Alt+D: Unpin'))
     if mode == 'history':
         header('urgent', '0')
-        row('Clear all history', 'clear', 'edit-clear')
+        row('Clear all history', 'clear')
         for ident, preview in items:
-            row(preview, 'history:' + ident, icon_for(preview))
+            row(preview, 'history:' + ident)
     elif mode == 'pinned':
         for preview in sorted(PINS.glob('*.preview')):
             if re.fullmatch(r'[a-f0-9]{12,64}', preview.stem) and preview.with_suffix('.content').is_file():
                 with preview.open(errors='replace') as stream:
                     text = stream.read(256)
-                row(text, 'pin:' + preview.stem, 'bookmark-new')
+                row(text, 'pin:' + preview.stem)
 
 
 def notify(message, icon):
     try:
-        subprocess.Popen(['notify-send', '-a', 'Clipboard', '-t', '1500',
+        subprocess.Popen(['notify-send', '-e', '-a', 'Clipboard', '-t', '1500',
                           '-i', icon, 'Clipboard', message],
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
@@ -147,7 +139,7 @@ def main():
         header('no-custom', 'true')
         header('urgent', '')
         header('message', message)
-        row('Reload clipboard', 'retry', 'view-refresh')
+        row('Reload clipboard', 'retry')
 
 
 if __name__ == '__main__':

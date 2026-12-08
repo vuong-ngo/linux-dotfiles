@@ -6,12 +6,12 @@ This directory contains the desktop environment configurations for the **Niri Wa
 
 ## 📁 Included Component Configurations
 
-| Component | Path | Description |
-| :--- | :--- | :--- |
-| **Niri Compositor** | `.config/niri/` | Modular `config.kdl`, window rules, keybindings, and system management scripts. |
-| **Rofi Rasi Menus** | `.config/rofi/` | Custom Rofi scripts for Clipboard Manager, Power Menu, and Wallpaper Selector. |
-| **SwayNC** | `.config/swaync/` | Sway Notification Center style definitions and control center layout. |
-| **Hyprlock** | `.config/hypr/hyprlock.conf` | Fast, GPU-accelerated lock screen with current wallpaper background. |
+| Component           | Path                          | Description                                                                            |
+| :------------------ | :---------------------------- | :------------------------------------------------------------------------------------- |
+| **Niri Compositor** | `.config/niri/`               | Modular `config.kdl`, window rules, keybindings, and system management scripts.        |
+| **Rofi Rasi Menus** | `.config/rofi/`               | Custom Rofi scripts for Clipboard Manager, Power Menu, and Wallpaper Selector.         |
+| **SwayNC**          | `.config/swaync/`             | Sway Notification Center style definitions and control center layout.                  |
+| **Hyprlock**        | `.config/hypr/hyprlock.conf`  | Fast, GPU-accelerated lock screen with current wallpaper background.                   |
 
 ---
 
@@ -28,7 +28,7 @@ This directory contains the desktop environment configurations for the **Niri Wa
 - `toggle_keybinds.sh`: Toggles Niri keybindings between Normal and Passthrough modes.
 
 The NVIDIA app launcher lives at `.config/rofi/scripts/nvidia-launcher/`.
-Both `Mod + Shift + A` and Control Center use `nvidia-launcher.sh`, which runs
+`Mod + Shift + A` runs `nvidia-launcher.sh`, which launches
 applications through `prime-run` and shares the app launcher layout.
 
 ---

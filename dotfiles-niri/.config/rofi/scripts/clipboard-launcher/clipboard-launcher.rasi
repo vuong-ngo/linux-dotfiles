@@ -1,174 +1,137 @@
 configuration {
-    show-icons:                 true;
+    show-icons:                 false;
 }
 
 @import "../../global.rasi"
 
 window {
-    transparency:                "real";
-    location:                    south west;
-    anchor:                      south west;
-    fullscreen:                  false;
-    width:                       580px;
-    x-offset:                    24px;
-    y-offset:                    -24px;
-
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     16px;
-    border:                      1px;
-    border-radius:               @radius-window;
-    border-color:                @border-colour;
-    background-color:            @background;
-    cursor:                      "default";
+    transparency:               "real";
+    location:                   south west;
+    anchor:                     south west;
+    width:                      580px;
+    x-offset:                   24px;
+    y-offset:                   -24px;
+    padding:                    16px;
+    border:                     1px;
+    border-radius:              @radius-window;
+    border-color:               @border-colour;
+    background-color:           @background;
 }
 
 mainbox {
-    enabled:                     true;
-    spacing:                     10px;
-    margin:                      0px;
-    padding:                     0px;
-    background-color:            transparent;
-    children:                    [ "inputbar", "message", "listview", "mode-switcher" ];
+    spacing:                    10px;
+    children:                   [ "inputbar", "message", "listview", "mode-switcher" ];
 }
 
 inputbar {
-    enabled:                     true;
-    spacing:                     10px;
-    margin:                      0px;
-    padding:                     10px 14px;
-    border-radius:               @radius-box;
-    border:                      1px;
-    border-color:                @border-subtle;
-    background-color:            @background-alt;
-    text-color:                  @foreground;
-    children:                    [ "prompt", "entry" ];
+    spacing:                    10px;
+    padding:                    10px 14px;
+    border-radius:              @radius-box;
+    border:                     1px;
+    border-color:               @border-subtle;
+    background-color:           @background-alt;
+    text-color:                 @foreground;
+    children:                   [ "prompt", "entry" ];
 }
 
 prompt {
-    enabled:                     true;
-    background-color:            transparent;
-    text-color:                  @accent;
-
-    vertical-align:              0.5;
+    text-color:                 @accent;
+    vertical-align:             0.5;
 }
 
 entry {
-    enabled:                     true;
-    background-color:            transparent;
-    text-color:                  inherit;
-    cursor:                      text;
-    placeholder:                 "Search clipboard history...";
-    placeholder-color:           @foreground-muted;
-    vertical-align:              0.5;
+    text-color:                 inherit;
+    cursor:                     text;
+    placeholder:                "Search clipboard history...";
+    placeholder-color:          @foreground-muted;
+    vertical-align:             0.5;
 }
 
 message {
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     7px 12px;
-    border-radius:               @radius-tag;
-    border:                      1px;
-    border-color:                @border-subtle;
-    background-color:            @background-alt;
-    text-color:                  @foreground-muted;
+    padding:                    7px 12px;
+    border-radius:              @radius-tag;
+    border:                     1px;
+    border-color:               @border-subtle;
+    background-color:           @background-alt;
+    text-color:                 @foreground-muted;
 }
 
 textbox {
-
-    background-color:            transparent;
-    text-color:                  @foreground-muted;
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
+    text-color:                 @foreground-muted;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
 }
 
 listview {
-    enabled:                     true;
-    columns:                     1;
-    lines:                       8;
-    cycle:                       true;
-    dynamic:                     true;
-    scrollbar:                   false;
-    layout:                      vertical;
-    reverse:                     false;
-    fixed-height:                true;
-    fixed-columns:               true;
-
-    spacing:                     7px;
-    margin:                      2px 0px 0px 0px;
-    padding:                     0px;
-    background-color:            transparent;
-    text-color:                  @foreground;
-    cursor:                      "default";
+    columns:                    1;
+    lines:                      8;
+    scrollbar:                  false;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    7px;
+    margin:                     2px 0px 0px 0px;
+    text-color:                 @foreground;
 }
 
 element {
-    enabled:                     true;
-    spacing:                     10px;
-    margin:                      0px;
-    padding:                     9px 13px;
-    border-radius:               @radius-item;
-    border:                      1px 1px 1px 3px;
-    border-color:                @border-subtle;
-    background-color:            @background-card;
-    text-color:                  @foreground;
-    cursor:                      pointer;
+    padding:                    9px 13px;
+    border-radius:              @radius-item;
+    border:                     1px 1px 1px 3px;
+    border-color:               @border-subtle;
+    background-color:           @background-card;
+    text-color:                 @foreground;
+    cursor:                     pointer;
 }
 
 element normal.normal, element alternate.normal {
-    background-color:            @background-card;
-    text-color:                  @foreground;
-    border:                      1px 1px 1px 3px;
-    border-color:                @border-subtle;
+    background-color:           @background-card;
+    text-color:                 @foreground;
 }
 
 element selected.normal {
-    background-color:            @selected;
-    text-color:                  @selected-text;
-    border:                      1px 1px 1px 4px;
-    border-color:                @border-highlight;
+    background-color:           @selected;
+    text-color:                 @selected-text;
+    border:                     1px 1px 1px 4px;
+    border-color:               @border-highlight;
 }
 
 /* Distinct Red Warning Style for Clear All Button (Matches SwayNC Critical Notification) */
 element normal.urgent, element alternate.urgent {
-    background-color:            @urgent-background;
-    text-color:                  @urgent;
-    border:                      1px 1px 1px 3px;
-    border-color:                @urgent;
+    background-color:           @urgent-background;
+    text-color:                 @urgent;
+    border-color:               @urgent;
 }
 
 element selected.urgent {
-    background-color:            @urgent-selected;
-    text-color:                  @selected-text;
-    border:                      1px 1px 1px 4px;
-    border-color:                @urgent;
+    background-color:           @urgent-selected;
+    text-color:                 @selected-text;
+    border:                     1px 1px 1px 4px;
+    border-color:               @urgent;
 }
 
 element-text {
-    background-color:            transparent;
-    text-color:                  inherit;
+    text-color:                 inherit;
     highlight:                  inherit;
-    cursor:                      inherit;
-    vertical-align:              0.5;
-    horizontal-align:            0.0;
+    cursor:                     inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
 }
 
-element-icon {
-    size: 20px;
-    background-color: transparent;
-    cursor: inherit;
+mode-switcher {
+    spacing:                    8px;
 }
-mode-switcher { spacing: 8px; }
+
 button {
-    padding: 8px;
-    border: 1px;
-    border-color: @border-subtle;
-    border-radius: @radius-tag;
-    background-color: @background-alt;
-    text-color: @foreground-muted;
+    padding:                    8px;
+    border:                     1px;
+    border-color:               @border-subtle;
+    border-radius:              @radius-tag;
+    background-color:           @background-alt;
+    text-color:                 @foreground-muted;
 }
+
 button selected {
-    background-color: @selected;
-    text-color: @selected-text;
-    border-color: @border-highlight;
+    background-color:           @selected;
+    text-color:                 @selected-text;
+    border-color:               @border-highlight;
 }

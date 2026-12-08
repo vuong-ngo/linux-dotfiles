@@ -27,8 +27,8 @@ binds {
     Mod+Tab          hotkey-overlay-title="Toggle Workspace Overview"         { toggle-overview; }
 
     // System Menus & Security
-    Mod+Ctrl+Alt+Insert hotkey-overlay-title="Wallpaper Picker (Rofi)"        { spawn-sh "$HOME/.config/rofi/scripts/wallpaper-picker/wallpaper-picker.sh"; }
-    Mod+Ctrl+Alt+Pause  hotkey-overlay-title="Power Menu (Rofi)"              { spawn-sh "$HOME/.config/rofi/scripts/power-launcher/power-menu.sh"; }
+    Mod+Ctrl+Alt+Insert hotkey-overlay-title="Wallpaper Launcher (Rofi)"      { spawn-sh "$HOME/.config/rofi/scripts/wallpaper-launcher/wallpaper-launcher.sh"; }
+    Mod+Ctrl+Alt+Pause  hotkey-overlay-title="Power Launcher (Rofi)"          { spawn-sh "$HOME/.config/rofi/scripts/power-launcher/power-launcher.sh"; }
     Mod+Ctrl+Alt+L      hotkey-overlay-title="Lock Screen (Hyprlock)"         { spawn-sh "env XDG_CURRENT_DESKTOP=Hyprland hyprlock"; }
     Mod+Ctrl+Alt+K      hotkey-overlay-title="Toggle Keep Awake"              { spawn-sh "$HOME/.config/niri/scripts/keep_awake.sh 5"; }
     Mod+Ctrl+Alt+Delete hotkey-overlay-title="Quit Niri Session"             { quit; }

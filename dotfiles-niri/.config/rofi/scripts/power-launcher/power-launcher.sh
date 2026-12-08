@@ -28,7 +28,7 @@ escape_rasi_string() {
     printf '%s' "${value//\"/\\\"}"
 }
 
-theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/power-menu/power-menu.rasi"
+theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/power-launcher/power-launcher.rasi"
 title="Power menu"
 if username=$(id -un); then
     title="Goodbye $username"

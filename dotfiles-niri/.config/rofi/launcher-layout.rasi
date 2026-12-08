@@ -72,7 +72,6 @@ listview {
     columns: 1;
     lines: 8;
     spacing: 4px;
-    cycle: true;
     fixed-height: true;
     scrollbar: false;
 }
