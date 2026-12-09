@@ -8,30 +8,30 @@ window {
     transparency:               "real";
     location:                   south;
     anchor:                     south;
-    width:                      1440px;
-    height:                     310px;
+    width:                      calc((100% - 48px) min 1440px);
+    height:                     324px;
     y-offset:                   -24px;
     border:                     1px;
     border-radius:              @radius-window;
     border-color:               @border-colour;
     background-color:           @background;
-    padding:                    14px;
+    padding:                    16px;
 }
 
 mainbox {
-    spacing:                    10px;
+    spacing:                    12px;
     children:                   [ "inputbar", "listview" ];
 }
 
 inputbar {
     spacing:                    10px;
-    padding:                    8px 14px;
+    padding:                    9px 14px;
     border:                     1px;
     border-radius:              @radius-box;
-    border-color:               @border-subtle;
+    border-color:               @border-colour;
     background-color:           @background-alt;
     text-color:                 @foreground;
-    children:                   [ "textbox-prompt-colon", "entry" ];
+    children:                   [ "textbox-prompt-colon", "entry", "num-filtered-rows" ];
 }
 
 textbox-prompt-colon {
@@ -44,8 +44,17 @@ textbox-prompt-colon {
 entry {
     text-color:                 inherit;
     cursor:                     text;
-    placeholder:                "Filter wallpapers...";
+    placeholder:                "Filter wallpapers…";
     placeholder-color:          @foreground-muted;
+    vertical-align:             0.5;
+}
+
+num-filtered-rows {
+    expand:                     false;
+    padding:                    2px 8px;
+    border-radius:              @radius-tag;
+    background-color:           @background-card;
+    text-color:                 @foreground-muted;
     vertical-align:             0.5;
 }
 
@@ -62,10 +71,10 @@ listview {
 
 element {
     orientation:                vertical;
-    spacing:                    6px;
+    spacing:                    8px;
     padding:                    8px;
     border-radius:              @radius-item;
-    border:                     1px 1px 1px 3px;
+    border:                     1px;
     border-color:               @border-subtle;
     background-color:           @background-card;
     text-color:                 @foreground;
@@ -80,7 +89,7 @@ element normal.normal, element alternate.normal {
 element selected.normal {
     background-color:           @selected;
     text-color:                 @selected-text;
-    border:                     1px 1px 1px 4px;
+    border:                     2px;
     border-color:               @border-highlight;
 }
 

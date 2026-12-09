@@ -10,7 +10,7 @@ window {
     transparency: "real";
     location: center;
     anchor: center;
-    width: calc((100% - 32px) min 720px);
+    width: calc((100% - 32px) min 740px);
     border: 1px;
     border-radius: @radius-window;
     border-color: @border-colour;
@@ -19,14 +19,18 @@ window {
 
 mainbox {
     orientation: vertical;
-    spacing: 0px;
+    spacing: 12px;
+    padding: 12px;
     children: [ box-header, box-results ];
 }
 
 box-header {
     orientation: vertical;
     expand: false;
-    padding: 14px 16px 96px 16px;
+    padding: 14px 16px 78px 16px;
+    border: 1px;
+    border-radius: @radius-box;
+    border-color: @border-subtle;
     background-color: @background-alt;
     background-image: url("~/.cache/current_wallpaper", width);
     children: [ inputbar ];
@@ -34,20 +38,20 @@ box-header {
 
 box-results {
     orientation: vertical;
-    spacing: 10px;
-    padding: 14px;
+    spacing: 12px;
+    padding: 2px 4px 4px 4px;
     children: [ listview ];
 }
 
 inputbar {
-    spacing: 6px;
-    padding: 7px 11px;
+    spacing: 10px;
+    padding: 10px 14px;
     border: 1px;
     border-radius: @radius-box;
-    border-color: @border-subtle;
+    border-color: @border-colour;
     background-color: @background;
     text-color: @foreground;
-    children: [ textbox-prompt-colon, entry ];
+    children: [ textbox-prompt-colon, entry, num-filtered-rows ];
 }
 
 textbox-prompt-colon {
@@ -65,33 +69,49 @@ entry {
     cursor: text;
 }
 
+num-filtered-rows {
+    expand: false;
+    padding: 2px 8px;
+    border-radius: @radius-tag;
+    background-color: @background-card;
+    text-color: @foreground-muted;
+    vertical-align: 0.5;
+}
+
 listview {
     columns: 2;
-    lines: 6;
-    spacing: 4px;
+    lines: 5;
+    spacing: 8px;
     fixed-height: true;
     fixed-columns: true;
     scrollbar: false;
 }
 
 element {
-    spacing: 10px;
-    padding: 8px 11px;
+    spacing: 12px;
+    padding: 10px 12px;
     border: 1px;
     border-color: transparent;
     border-radius: @radius-item;
+    background-color: transparent;
     text-color: @foreground;
     cursor: pointer;
 }
 
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
 element selected.normal {
     background-color: @selected;
+    border: 1px 1px 1px 3px;
     border-color: @border-highlight;
     text-color: @selected-text;
 }
 
 element-icon {
-    size: 26px;
+    size: 28px;
     cursor: inherit;
 }
 
@@ -103,15 +123,20 @@ element-text {
 }
 
 mode-switcher {
-    spacing: 8px;
+    spacing: 4px;
+    padding: 4px;
+    border: 1px;
+    border-radius: @radius-box;
+    border-color: @border-subtle;
+    background-color: @background-alt;
 }
 
 button {
-    padding: 8px 12px;
+    padding: 7px 12px;
     border: 1px;
     border-radius: @radius-tag;
-    border-color: @border-subtle;
-    background-color: @background-alt;
+    border-color: transparent;
+    background-color: transparent;
     text-color: @foreground-muted;
     cursor: pointer;
 }

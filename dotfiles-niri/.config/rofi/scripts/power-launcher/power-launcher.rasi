@@ -37,8 +37,8 @@ box-power-row {
 box-power-content {
     orientation: vertical;
     expand: false;
-    width: calc((100% - 32px) min 660px);
-    spacing: 34px;
+    width: calc((100% - 32px) min 680px);
+    spacing: 32px;
     children: [ textbox-power-title, listview, box-power-uptime ];
 }
 
@@ -56,15 +56,15 @@ listview {
     fixed-height: true;
     fixed-columns: true;
     scrollbar: false;
-    spacing: 18px;
+    spacing: 16px;
 }
 
 element {
     children: [ element-text ];
-    padding: 20px 0px;
+    padding: 22px 0px;
     border-radius: @radius-window;
     border: 1px;
-    border-color: transparent;
+    border-color: @border-subtle;
     background-color: @power-button;
     text-color: @foreground;
     cursor: pointer;
@@ -72,6 +72,7 @@ element {
 
 element selected.normal {
     background-color: @power-button-selected;
+    border: 2px;
     border-color: @border-highlight;
     text-color: @selected-text;
 }
@@ -94,8 +95,10 @@ box-power-uptime {
 
 textbox-power-uptime {
     expand: false;
-    width: 264px;
-    padding: 8px 13px;
+    width: 280px;
+    padding: 9px 16px;
+    border: 1px;
+    border-color: @border-subtle;
     border-radius: @radius-box;
     background-color: @power-button;
     text-color: @foreground;

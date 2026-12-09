@@ -8,7 +8,7 @@ window {
     transparency:               "real";
     location:                   south west;
     anchor:                     south west;
-    width:                      580px;
+    width:                      calc((100% - 48px) min 600px);
     x-offset:                   24px;
     y-offset:                   -24px;
     padding:                    16px;
@@ -28,10 +28,10 @@ inputbar {
     padding:                    10px 14px;
     border-radius:              @radius-box;
     border:                     1px;
-    border-color:               @border-subtle;
+    border-color:               @border-colour;
     background-color:           @background-alt;
     text-color:                 @foreground;
-    children:                   [ "prompt", "entry" ];
+    children:                   [ "prompt", "entry", "num-filtered-rows" ];
 }
 
 prompt {
@@ -42,13 +42,22 @@ prompt {
 entry {
     text-color:                 inherit;
     cursor:                     text;
-    placeholder:                "Search clipboard history...";
+    placeholder:                "Search clipboard history…";
     placeholder-color:          @foreground-muted;
     vertical-align:             0.5;
 }
 
+num-filtered-rows {
+    expand:                     false;
+    padding:                    2px 8px;
+    border-radius:              @radius-tag;
+    background-color:           @background-card;
+    text-color:                 @foreground-muted;
+    vertical-align:             0.5;
+}
+
 message {
-    padding:                    7px 12px;
+    padding:                    6px 12px;
     border-radius:              @radius-tag;
     border:                     1px;
     border-color:               @border-subtle;
@@ -68,15 +77,15 @@ listview {
     scrollbar:                  false;
     fixed-height:               true;
     fixed-columns:              true;
-    spacing:                    7px;
-    margin:                     2px 0px 0px 0px;
+    spacing:                    6px;
+    padding:                    2px 0px;
     text-color:                 @foreground;
 }
 
 element {
-    padding:                    9px 13px;
+    padding:                    10px 14px;
     border-radius:              @radius-item;
-    border:                     1px 1px 1px 3px;
+    border:                     1px;
     border-color:               @border-subtle;
     background-color:           @background-card;
     text-color:                 @foreground;
@@ -91,43 +100,50 @@ element normal.normal, element alternate.normal {
 element selected.normal {
     background-color:           @selected;
     text-color:                 @selected-text;
-    border:                     1px 1px 1px 4px;
+    border:                     1px 1px 1px 3px;
     border-color:               @border-highlight;
 }
 
-/* Distinct Red Warning Style for Clear All Button (Matches SwayNC Critical Notification) */
+/* Distinct Red Warning Style for Clear All Button */
 element normal.urgent, element alternate.urgent {
     background-color:           @urgent-background;
     text-color:                 @urgent;
+    border:                     1px 1px 1px 3px;
     border-color:               @urgent;
 }
 
 element selected.urgent {
     background-color:           @urgent-selected;
     text-color:                 @selected-text;
-    border:                     1px 1px 1px 4px;
+    border:                     1px 1px 1px 3px;
     border-color:               @urgent;
 }
 
 element-text {
     text-color:                 inherit;
-    highlight:                  inherit;
+    highlight:                  bold;
     cursor:                     inherit;
     vertical-align:             0.5;
     horizontal-align:           0.0;
 }
 
 mode-switcher {
-    spacing:                    8px;
+    spacing:                    4px;
+    padding:                    4px;
+    border:                     1px;
+    border-radius:              @radius-box;
+    border-color:               @border-subtle;
+    background-color:           @background-alt;
 }
 
 button {
-    padding:                    8px;
+    padding:                    7px 12px;
     border:                     1px;
-    border-color:               @border-subtle;
+    border-color:               transparent;
     border-radius:              @radius-tag;
-    background-color:           @background-alt;
+    background-color:           transparent;
     text-color:                 @foreground-muted;
+    cursor:                     pointer;
 }
 
 button selected {
