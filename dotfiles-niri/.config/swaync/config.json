@@ -11,7 +11,7 @@
   "control-center-margin-right": 15,
   "control-center-margin-bottom": 15,
   "notification-window-width": 340,
-  "transition-time": 250,
+  "transition-time": 220,
   "timeout": 3,
   "timeout-low": 2,
   "timeout-critical": 5,
