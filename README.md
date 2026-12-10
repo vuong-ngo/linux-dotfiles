@@ -33,6 +33,7 @@ linux-dotfiles/
 │       ├── fcitx5/                        # Vietnamese input method config
 │       ├── pipewire/                      # PipeWire audio configuration
 │       ├── tmux/                          # Tmux multiplexer config & guide
+│       ├── visidata/                      # Zero-plugin VisiData Vim keybinds & transparent theme
 │       ├── zsh/                           # Zsh plugins directory
 │       ├── brave-flags.conf               # Wayland flags for Brave
 │       ├── electron-flags.conf            # Wayland flags for Electron apps
@@ -180,6 +181,7 @@ ln -sfn ~/dotfiles/dotfiles-global/.config/terminal/foot ~/.config/foot
 ln -sfn ~/dotfiles/dotfiles-global/.config/terminal/ghostty ~/.config/ghostty
 ln -sfnT ~/dotfiles/dotfiles-global/.config/terminal/kitty ~/.config/kitty
 ln -sfnT ~/dotfiles/dotfiles-global/.config/tmux ~/.config/tmux
+ln -sfnT ~/dotfiles/dotfiles-global/.config/visidata ~/.config/visidata
 ln -sfn ~/dotfiles/dotfiles-global/.zshrc ~/.zshrc
 
 # 2. Symlink Niri Desktop Configurations
