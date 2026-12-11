@@ -6,18 +6,19 @@ This directory contains portable, system-agnostic CLI and GUI application config
 
 ## 📁 Included Component Configurations
 
-| Component | Path | Description |
-| :--- | :--- | :--- |
-| **Zsh Shell** | `.zshrc` | Zsh profile with single-pass cached `compinit`, Vim mode, Autosuggestions, Syntax Highlighting, and Starship prompt. |
-| **Terminal Suite** | `.config/terminal/` | Unified Catppuccin Mocha Black configs for Foot, Ghostty, Kitty, and Alacritty (`JetBrainsMono Nerd Font`). |
-| **Tmux** | `.config/tmux/tmux.conf` | Multiplexer with `Ctrl+a` Prefix, Vim navigation, and top status bar. |
-| **VisiData** | `.config/visidata/config.py` | Zero-plugin terminal spreadsheet/table viewer with Vim keybinds and transparent Graphite theme. |
-| **PipeWire AEC** | `.config/pipewire/pipewire.conf.d/echo-cancel.conf` | WebRTC Echo & Noise Cancellation in `monitor.mode = true` (keeps real hardware volume control). |
-| **Fcitx5** | `.config/fcitx5/` | Vietnamese input method configuration (Unikey / Wayland). |
-| **VS Code** | `.config/Code/User/` | User `settings.json` and `keybindings.json` with absolute line numbers & Vim mode. |
-| **Starship** | `.config/starship.toml` | Fast, customizable prompt theme for Zsh/Bash. |
-| **Fastfetch** | `.config/fastfetch/` | Lightweight system information fetch styling. |
-| **Wayland & Game Flags** | `.config/{brave,electron}-flags.conf`, `gamemode.ini` | Native Wayland flags for Brave/Electron and GameMode configuration. |
+| Component                | Path                                                  | Description                                                                                                          |
+| :----------------------- | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| **Zsh Shell**            | `.zshrc`                                              | Zsh profile with single-pass cached `compinit`, Vim mode, Autosuggestions, Syntax Highlighting, and Starship prompt. |
+| **Terminal Suite**       | `.config/terminal/`                                   | Unified Catppuccin Mocha Black configs for Foot, Ghostty, Kitty, and Alacritty (`JetBrainsMono Nerd Font`).          |
+| **Tmux**                 | `.config/tmux/tmux.conf`                              | Multiplexer with `Ctrl+a` Prefix, Vim navigation, and top status bar.                                                |
+| **VisiData**             | `.config/visidata/config.py`                          | Zero-plugin terminal spreadsheet/table viewer with Vim keybinds and transparent Graphite theme.                      |
+| **Ranger**               | `.config/ranger/`                                     | Zero-plugin terminal file manager with pure native Vim keybinds and transparent Graphite theme.                      |
+| **PipeWire AEC**         | `.config/pipewire/pipewire.conf.d/echo-cancel.conf`   | WebRTC Echo & Noise Cancellation in `monitor.mode = true` (keeps real hardware volume control).                      |
+| **Fcitx5**               | `.config/fcitx5/`                                     | Vietnamese input method configuration (Unikey / Wayland).                                                            |
+| **VS Code**              | `.config/Code/User/`                                  | User `settings.json` and `keybindings.json` with absolute line numbers & Vim mode.                                   |
+| **Starship**             | `.config/starship.toml`                               | Fast, customizable prompt theme for Zsh/Bash.                                                                        |
+| **Fastfetch**            | `.config/fastfetch/`                                  | Lightweight system information fetch styling.                                                                        |
+| **Wayland & Game Flags** | `.config/{brave,electron}-flags.conf`, `gamemode.ini` | Native Wayland flags for Brave/Electron and GameMode configuration.                                                  |
 
 ---
 

@@ -33,6 +33,7 @@ linux-dotfiles/
 │       ├── fcitx5/                        # Vietnamese input method config
 │       ├── pipewire/                      # PipeWire audio configuration
 │       ├── tmux/                          # Tmux multiplexer config & guide
+│       ├── ranger/                        # Zero-plugin Ranger file manager & transparent Graphite theme
 │       ├── visidata/                      # Zero-plugin VisiData Vim keybinds & transparent theme
 │       ├── zsh/                           # Zsh plugins directory
 │       ├── brave-flags.conf               # Wayland flags for Brave
@@ -67,28 +68,33 @@ linux-dotfiles/
 ## ✨ Core Features & Technical Highlights
 
 ### 1. Niri Wayland Window Manager (`dotfiles-niri`)
+
 - **Scrollable Tiling Layout**: Unlimited horizontal workspace scrolling with dynamic column sizing.
 - **Physics-Based Animations**: Smooth spring curve physics for window switching and workspace scrolling.
 - **Glassmorphism & Transparency**: Transparent terminal backgrounds (`0.9` opacity) with rounded geometry.
 - **Automated Helper Scripts**: Scripts in `dotfiles-niri/.config/niri/scripts/` for volume, brightness, power modes, airplane mode, night light, and wallpaper switching.
 
 ### 2. Unified Terminal Suite (`dotfiles-global/.config/terminal`)
+
 - **Consistent Aesthetics**: All 4 terminals (**Foot**, **Ghostty**, **Kitty**, **Alacritty**) share `JetBrainsMono Nerd Font` (12pt), Catppuccin Mocha Black (`#08080c`), `0.9` opacity, and block cursor.
 - **Ghostty Cursor Trail Shader**: Custom single-pass GLSL shader (`shaders/cursor_trail.glsl`) providing a smooth, VS Code-style cursor glide (`0.26s`, soft Lavender fade) without distracting bloom.
 - **Tmux-First Philosophy**: Terminal tab bars and redundant split shortcuts are disabled so **Tmux** cleanly owns all panes, tabs, and long scrollback history (`50,000` lines).
 - **Kitty over SSH**: See the [Kitty, SSH and Codex setup](dotfiles-global/.config/tmux/README.md#kitty-ssh-and-codex) for terminal images and Pets.
 
 ### 3. Neovim & Vim Stack (`vim-stack` External Repository)
+
 - **Dedicated Repository**: Neovim and Vim configurations are modularly managed in **[vuong-ngo/vim-stack](https://github.com/vuong-ngo/vim-stack.git)**.
 - **Ultra-Fast Neovim IDE**: Built on LazyVim with `blink.cmp` autocompletion, Mason LSP, Treesitter, `snacks.nvim`, on-demand formatting via `conform.nvim` (`<leader>cf`), and CSV/Markdown viewers.
 - **Zero-Plugin Native Vim**: Pure stock Vimscript setup (`vim/.vimrc`) with native `gcc`/`gc` commenting, Catppuccin Mocha transparent theme, and `<Space>` leader key parity.
 
 ### 4. Tmux Multiplexer (`dotfiles-global/.config/tmux`)
+
 - **Vi Copy Mode & System Clipboard**: Integrated Vi selection (`v`, `V`, `Ctrl+v`, `y`) with external clipboard support.
 - **Zero Typing Interference**: Pane operations use the Prefix key (`Ctrl+a`), while fast window switching uses `Alt + Shift + H / L`.
 - **Custom Dual-Tone Status Bar**: Top-anchored graphite bar showing active mode (`NORMAL`, `PREFIX`, `VISUAL`), session badge, and Bufferline-style window tabs.
 
 ### 5. Rofi Launchers (`dotfiles-niri/.config/rofi`)
+
 - **App & NVIDIA Launchers (`app-launcher`, `nvidia-launcher`)**: Top wallpaper banner + 2-column app grid, unified `JetBrainsMono Nerd Font`, click-outside-to-close, `Tab`/`Shift+Tab` tab switching, and `Alt+H/J/K/L` 4-way navigation.
 - **Clipboard Launcher (`clipboard-launcher`)**: Text-only `cliphist` manager (capped at 50 items in `autostart.kdl`) with permanent pinning (`Alt+P`), item deletion/unpinning (`Alt+D` / `Alt+X`), and `Clear all history`.
 - **Power & Wallpaper Launchers (`power-launcher`, `wallpaper-launcher`)**: Minimalist launchers for lock/suspend/hibernate/logout/reboot/poweroff and live wallpaper switching with `swaybg`.
@@ -98,61 +104,66 @@ linux-dotfiles/
 ## ⌨️ Global Keybindings Reference
 
 ### 🖥️ Niri Window Manager
-| Shortcut | Action |
-| :--- | :--- |
-| `Super + Return` | Open Terminal (`kitty --single-instance`) |
-| `Super + A` | Launch Rofi App Launcher |
-| `Super + Shift + A` | Launch Rofi NVIDIA GPU App Launcher (`prime-run`) |
-| `Super + V` | Open Rofi Clipboard Launcher |
-| `Super + N` | Toggle SwayNC Notification Center |
-| `Super + Ctrl + Alt + Pause` | Open Rofi Power Launcher |
-| `Super + Ctrl + Alt + Insert` | Open Rofi Wallpaper Launcher |
-| `Super + Q` | Close Active Window |
-| `Super + H / J / K / L` | Move Window Focus (Left / Down / Up / Right) |
-| `Super + Shift + H / J / K / L` | Move Window Position |
-| `Super + R` | Resize Window Columns |
-| `Super + F` | Toggle Window Fullscreen |
-| `Super + Shift + F` | Toggle Window Floating State |
+
+| Shortcut                        | Action                                            |
+| :------------------------------ | :------------------------------------------------ |
+| `Super + Return`                | Open Terminal (`kitty --single-instance`)         |
+| `Super + A`                     | Launch Rofi App Launcher                          |
+| `Super + Shift + A`             | Launch Rofi NVIDIA GPU App Launcher (`prime-run`) |
+| `Super + V`                     | Open Rofi Clipboard Launcher                      |
+| `Super + N`                     | Toggle SwayNC Notification Center                 |
+| `Super + Ctrl + Alt + Pause`    | Open Rofi Power Launcher                          |
+| `Super + Ctrl + Alt + Insert`   | Open Rofi Wallpaper Launcher                      |
+| `Super + Q`                     | Close Active Window                               |
+| `Super + H / J / K / L`         | Move Window Focus (Left / Down / Up / Right)      |
+| `Super + Shift + H / J / K / L` | Move Window Position                              |
+| `Super + R`                     | Resize Window Columns                             |
+| `Super + F`                     | Toggle Window Fullscreen                          |
+| `Super + Shift + F`             | Toggle Window Floating State                      |
 
 ### ⚡ Neovim (`vim-stack`)
-| Shortcut | Action |
-| :--- | :--- |
-| `<Space>` | Leader Key |
-| `H` / `L` | Switch to Previous / Next Buffer |
-| `<leader>e` | Toggle Sidebar Explorer |
-| `Ctrl + P` / `<leader>ff` | Find Files |
-| `<leader>fg` | Search Text in Project (Grep) |
-| `<leader>ca` | LSP Code Action |
-| `<leader>rn` | LSP Rename Symbol |
-| `<leader>cf` | Format Document |
-| `gcc` / `gc` | Toggle Line / Visual Comment |
-| `Ctrl + /` | Toggle Integrated Floating Terminal |
+
+| Shortcut                  | Action                              |
+| :------------------------ | :---------------------------------- |
+| `<Space>`                 | Leader Key                          |
+| `H` / `L`                 | Switch to Previous / Next Buffer    |
+| `<leader>e`               | Toggle Sidebar Explorer             |
+| `Ctrl + P` / `<leader>ff` | Find Files                          |
+| `<leader>fg`              | Search Text in Project (Grep)       |
+| `<leader>ca`              | LSP Code Action                     |
+| `<leader>rn`              | LSP Rename Symbol                   |
+| `<leader>cf`              | Format Document                     |
+| `gcc` / `gc`              | Toggle Line / Visual Comment        |
+| `Ctrl + /`                | Toggle Integrated Floating Terminal |
 
 ### 📟 Tmux Terminal Multiplexer
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl + a` | Prefix Key |
-| `Prefix, h / j / k / l` | Focus Left / Down / Up / Right Pane |
-| `Alt + Shift + H / L` | Switch to Previous / Next Window |
-| `Prefix, \|` | Split Window Vertically |
-| `Prefix, -` | Split Window Horizontally |
-| `Prefix, Shift + H / J / K / L` | Resize Active Pane |
-| `Prefix, v` | Enter Vim-Style Copy Mode |
-| `Prefix, r` | Reload Tmux Configuration |
+
+| Shortcut                        | Action                              |
+| :------------------------------ | :---------------------------------- |
+| `Ctrl + a`                      | Prefix Key                          |
+| `Prefix, h / j / k / l`         | Focus Left / Down / Up / Right Pane |
+| `Alt + Shift + H / L`           | Switch to Previous / Next Window    |
+| `Prefix, \|`                    | Split Window Vertically             |
+| `Prefix, -`                     | Split Window Horizontally           |
+| `Prefix, Shift + H / J / K / L` | Resize Active Pane                  |
+| `Prefix, v`                     | Enter Vim-Style Copy Mode           |
+| `Prefix, r`                     | Reload Tmux Configuration           |
 
 ### 📋 Rofi Clipboard Manager
-| Shortcut | Action |
-| :--- | :--- |
-| `Enter` | Copy selected item to clipboard & exit |
-| `Alt + P` | Pin selected item permanently (preserves across clears) |
-| `Alt + D` / `Alt + X` | Delete item from history / Unpin pinned item |
-| `Row 0 (Red Highlight)` | `🚨 CLEAR ALL HISTORY` (Clears unpinned history) |
+
+| Shortcut                | Action                                                  |
+| :---------------------- | :------------------------------------------------------ |
+| `Enter`                 | Copy selected item to clipboard & exit                  |
+| `Alt + P`               | Pin selected item permanently (preserves across clears) |
+| `Alt + D` / `Alt + X`   | Delete item from history / Unpin pinned item            |
+| `Row 0 (Red Highlight)` | `🚨 CLEAR ALL HISTORY` (Clears unpinned history)        |
 
 ---
 
 ## 🛠️ Automated Setup & Installation
 
 ### Option 1: Automated Installation via `install-arch/`
+
 If you are setting up a fresh Arch Linux system, use the modular scripts in [`install-arch/`](./install-arch/README.md):
 
 ```bash
@@ -181,6 +192,7 @@ ln -sfn ~/dotfiles/dotfiles-global/.config/terminal/foot ~/.config/foot
 ln -sfn ~/dotfiles/dotfiles-global/.config/terminal/ghostty ~/.config/ghostty
 ln -sfnT ~/dotfiles/dotfiles-global/.config/terminal/kitty ~/.config/kitty
 ln -sfnT ~/dotfiles/dotfiles-global/.config/tmux ~/.config/tmux
+ln -sfnT ~/dotfiles/dotfiles-global/.config/ranger ~/.config/ranger
 ln -sfnT ~/dotfiles/dotfiles-global/.config/visidata ~/.config/visidata
 ln -sfn ~/dotfiles/dotfiles-global/.zshrc ~/.zshrc
 
@@ -199,4 +211,5 @@ niri msg action load-config-file
 ---
 
 ## 📜 License
+
 This repository is licensed under the [MIT License](./LICENSE). Free to use, modify, and distribute.
