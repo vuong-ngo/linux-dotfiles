@@ -78,20 +78,19 @@ linux-dotfiles/
 
 - **Consistent Aesthetics**: All 4 terminals (**Foot**, **Ghostty**, **Kitty**, **Alacritty**) share `JetBrainsMono Nerd Font` (12pt), Catppuccin Mocha Black (`#08080c`), `0.9` opacity, and block cursor.
 - **Ghostty Cursor Trail Shader**: Custom single-pass GLSL shader (`shaders/cursor_trail.glsl`) providing a smooth, VS Code-style cursor glide (`0.26s`, soft Lavender fade) without distracting bloom.
-- **Tmux-First Philosophy**: Terminal tab bars and redundant split shortcuts are disabled so **Tmux** cleanly owns all panes, tabs, and long scrollback history (`50,000` lines).
-- **Kitty over SSH**: See the [Kitty, SSH and Codex setup](dotfiles-global/.config/tmux/README.md#kitty-ssh-and-codex) for terminal images and Pets.
+- **Tmux-First Philosophy**: Terminal tab bars and redundant split shortcuts are disabled so **Tmux** owns panes, tabs, and scrollback history (`10,000` lines).
 
 ### 3. Neovim & Vim Stack (`vim-stack` External Repository)
 
 - **Dedicated Repository**: Neovim and Vim configurations are modularly managed in **[vuong-ngo/vim-stack](https://github.com/vuong-ngo/vim-stack.git)**.
-- **Ultra-Fast Neovim IDE**: Built on LazyVim with `blink.cmp` autocompletion, Mason LSP, Treesitter, `snacks.nvim`, on-demand formatting via `conform.nvim` (`<leader>cf`), and CSV/Markdown viewers.
+- **Neovim IDE**: Pure `lazy.nvim` setup (zero LazyVim distro overhead) with `blink.cmp`, Mason LSP, Treesitter + sticky context, `snacks.nvim` (explorer/pickers/zen/scratch), `conform.nvim`, `nvim-lint`, `diffview.nvim`, `grug-far.nvim`, and `<C-w>hjkl` Tmux integration.
 - **Zero-Plugin Native Vim**: Pure stock Vimscript setup (`vim/.vimrc`) with native `gcc`/`gc` commenting, Catppuccin Mocha transparent theme, and `<Space>` leader key parity.
 
 ### 4. Tmux Multiplexer (`dotfiles-global/.config/tmux`)
 
-- **Vi Copy Mode & System Clipboard**: Integrated Vi selection (`v`, `V`, `Ctrl+v`, `y`) with external clipboard support.
-- **Zero Typing Interference**: Pane operations use the Prefix key (`Ctrl+a`), while fast window switching uses `Alt + Shift + H / L`.
-- **Custom Dual-Tone Status Bar**: Top-anchored graphite bar showing active mode (`NORMAL`, `PREFIX`, `VISUAL`), session badge, and Bufferline-style window tabs.
+- **Vi Copy Mode & System Clipboard**: Integrated Vi selection (`v`, `V`, `Ctrl+v`, `y`) with OSC 52 clipboard (`set-clipboard on`).
+- **Default Prefix & Vim Navigation**: Uses stock `Ctrl+b` prefix, `Ctrl+w h/j/k/l` pane navigation synced with Neovim/Vim, `Alt + Shift + H / L` window switching, and `fzf` popups (`Prefix, f` Sessionizer, `Prefix, u` Open URL).
+- **Transparent Bottom Status Bar**: Bottom-anchored Catppuccin Mocha bar (`bg=default`) showing state (`TMUX`, `PREFIX`, `VISUAL`, `NAV`), session name, underlined active window tab, and date/time.
 
 ### 5. Rofi Launchers (`dotfiles-niri/.config/rofi`)
 
@@ -123,31 +122,37 @@ linux-dotfiles/
 
 ### ⚡ Neovim (`vim-stack`)
 
-| Shortcut                  | Action                              |
-| :------------------------ | :---------------------------------- |
-| `<Space>`                 | Leader Key                          |
-| `H` / `L`                 | Switch to Previous / Next Buffer    |
-| `<leader>e`               | Toggle Sidebar Explorer             |
-| `Ctrl + P` / `<leader>ff` | Find Files                          |
-| `<leader>fg`              | Search Text in Project (Grep)       |
-| `<leader>ca`              | LSP Code Action                     |
-| `<leader>rn`              | LSP Rename Symbol                   |
-| `<leader>cf`              | Format Document                     |
-| `gcc` / `gc`              | Toggle Line / Visual Comment        |
-| `Ctrl + /`                | Toggle Integrated Floating Terminal |
+| Shortcut                   | Action                                |
+| :------------------------- | :------------------------------------ |
+| `<Space>`                  | Leader Key                            |
+| `H` / `L`                  | Switch to Previous / Next Buffer      |
+| `<leader>e` / `:Lex`       | Toggle Sidebar Explorer               |
+| `Ctrl + P` / `<leader>ff`  | Find Files                            |
+| `<leader>fg`               | Search Text in Project (Grep)         |
+| `<leader>sr`               | Project Search & Replace (`grug-far`) |
+| `<leader>gv`               | Open Git Diffview                     |
+| `<leader>ca`               | LSP Code Action                       |
+| `<leader>cr`               | LSP Rename Symbol                     |
+| `<leader>cf`               | Format Document                       |
+| `<leader>.` / `<leader>uz` | Scratch Buffer / Zen Mode             |
+| `gcc` / `gc`               | Toggle Line / Visual Comment          |
+| `Ctrl + /`                 | Toggle Integrated Floating Terminal   |
 
 ### 📟 Tmux Terminal Multiplexer
 
-| Shortcut                        | Action                              |
-| :------------------------------ | :---------------------------------- |
-| `Ctrl + a`                      | Prefix Key                          |
-| `Prefix, h / j / k / l`         | Focus Left / Down / Up / Right Pane |
-| `Alt + Shift + H / L`           | Switch to Previous / Next Window    |
-| `Prefix, \|`                    | Split Window Vertically             |
-| `Prefix, -`                     | Split Window Horizontally           |
-| `Prefix, Shift + H / J / K / L` | Resize Active Pane                  |
-| `Prefix, v`                     | Enter Vim-Style Copy Mode           |
-| `Prefix, r`                     | Reload Tmux Configuration           |
+| Shortcut                        | Action                                   |
+| :------------------------------ | :--------------------------------------- |
+| `Ctrl + b`                      | Prefix Key (default)                     |
+| `Ctrl + w` then `h / j / k / l` | Navigate Neovim splits & Tmux panes      |
+| `Prefix, h / j / k / l`         | Focus Left / Down / Up / Right Pane      |
+| `Alt + Shift + H / L`           | Switch to Previous / Next Window         |
+| `Prefix, \|` / `Prefix, -`      | Split Window Horizontally / Vertically   |
+| `Prefix, D`                     | Create 28% Bottom Terminal Split         |
+| `Prefix, Shift + H / J / K / L` | Resize Active Pane (5 cells, repeatable) |
+| `Prefix, f`                     | Open `fzf` Sessionizer Popup             |
+| `Prefix, u`                     | Open `fzf` URL Picker Popup              |
+| `Prefix, v`                     | Enter Vim-Style Copy Mode                |
+| `Prefix, r`                     | Reload Tmux Configuration                |
 
 ### 📋 Rofi Clipboard Manager
 

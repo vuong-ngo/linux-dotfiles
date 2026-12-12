@@ -6,12 +6,12 @@ This directory contains the desktop environment configurations for the **Niri Wa
 
 ## 📁 Included Component Configurations
 
-| Component           | Path                          | Description                                                                            |
-| :------------------ | :---------------------------- | :------------------------------------------------------------------------------------- |
-| **Niri Compositor** | `.config/niri/`               | Modular `config.kdl`, window rules, keybindings, and system management scripts.        |
-| **Rofi Rasi Menus** | `.config/rofi/`               | Custom Rofi launchers (`app-launcher`, `nvidia-launcher`, `clipboard-launcher`, `power-launcher`, `wallpaper-launcher`). |
-| **SwayNC**          | `.config/swaync/`             | Notification Center with Volume, Backlight, Quick Toggles, MPRIS, DND, and transient OSD filtering.                      |
-| **Hyprlock**        | `.config/hypr/hyprlock.conf`  | Fast, GPU-accelerated lock screen with current wallpaper background.                   |
+| Component           | Path                         | Description                                                                                                              |
+| :------------------ | :--------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| **Niri Compositor** | `.config/niri/`              | Modular `config.kdl`, window rules, keybindings, and system management scripts.                                          |
+| **Rofi Rasi Menus** | `.config/rofi/`              | Custom Rofi launchers (`app-launcher`, `nvidia-launcher`, `clipboard-launcher`, `power-launcher`, `wallpaper-launcher`). |
+| **SwayNC**          | `.config/swaync/`            | Notification Center with Volume, Backlight, Quick Toggles, MPRIS, DND, and transient OSD filtering.                      |
+| **Hyprlock**        | `.config/hypr/hyprlock.conf` | Fast, GPU-accelerated lock screen with current wallpaper background.                                                     |
 
 ---
 
