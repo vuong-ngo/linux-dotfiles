@@ -1,93 +1,104 @@
-# 🗺️ Tmux Configuration (Vim-Mode & Pure Graphite Style)
+# Tmux Configuration
 
-A high-performance, minimalist Tmux configuration heavily optimized for **Neovim** integration and keyboard-driven workflows. It features a responsive dynamic status bar, seamless Vim navigation, and immediate keystroke execution.
+Configuration files for Tmux (`~/.config/tmux`), using zero Tmux plugins (no TPM) and Catppuccin Mocha transparent styling (`bg=default`).
 
----
+## Files
 
-## 🚀 Core Concept
+```text
+~/.config/tmux/
+├── tmux.conf
+├── scripts/
+│   ├── sessionizer.sh   # fzf session/project switcher (Prefix + f)
+│   └── open-url.sh      # fzf URL extractor/opener from pane history (Prefix + u)
+└── README.md
+```
 
-To optimize ergonomics during long coding sessions, the default activation key (**Prefix**) has been remapped:
-* **Default Prefix:** `Ctrl + b` ❌ (Disabled)
-* **New Prefix:** `Ctrl + a`  (Much easier to reach, matches standard terminal layouts)
+## Setup
 
-> 💡 **How to read shortcuts:** `Prefix, [Key]` means press `Ctrl + a`, release both keys, and then immediately press the next `[Key]`.
+Copy or symlink into `~/.config/tmux` and ensure scripts are executable:
 
----
+```bash
+cp -r dotfiles-global/.config/tmux ~/.config/tmux
+chmod +x ~/.config/tmux/scripts/*.sh
+```
 
-## ⌨️ Keybindings Manual (Comprehensive Guide)
+Reload an existing Tmux server with `Prefix + r` (`Ctrl+b` then `r`).
 
-### 1. Window & Session Management
-Designed for large-scale workspace organization. Window indexing starts at `1` instead of `0` for direct layout alignment with your keyboard's number row.
+## Prefix & Core Options
 
-| Keybinding | Action | Description |
-| :--- | :--- | :--- |
-| `Prefix, b` | Create New Window | Automatically opens the new window in the Current Working Directory (`cwd`). |
-| `Prefix, B` | Create New Session | Instantly initializes a blank independent Tmux session. |
-| `Prefix, (` | Previous Session | Switches to the previous active session. |
-| `Prefix, )` | Next Session | Switches to the next active session. |
+- **Prefix:** `Ctrl+b` (Tmux default, not remapped).
+- **Terminal capabilities:** `default-terminal "tmux-256color"`, `allow-passthrough all`, `extended-keys on` (`csi-u`), `focus-events on`, and `terminal-features` (`RGB`, `usstyle`, `extkeys`) for `xterm-kitty`, `xterm-ghostty`, `foot*`, and `xterm-256color`.
+- **Behavior:** `escape-time 0`, `mode-keys vi`, `mouse on`, `set-clipboard on`, `history-limit 10000`, `display-time 2000`, `renumber-windows on`, `detach-on-destroy off`, `base-index 1`, `pane-base-index 1`.
 
----
+## Keybindings
 
-### 2. Pane Splitting, Navigation & Resizing
-Divide and conquer your terminal real estate using standard Vim **H, J, K, L** layouts.
+`Prefix` refers to `Ctrl+b`.
 
-#### 🔸 Splitting Panes
-* `Prefix, |` : Split pane **Vertically** (Side-by-side). Inherits current directory.
-* `Prefix, -` : Split pane **Horizontally** (Top-and-bottom). Inherits current directory.
+### Windows & Sessions
 
-#### 🔸 Pane Navigation
-* `Prefix, h` : Move to Left pane
-* `Prefix, j` : Move to Lower pane
-* `Prefix, k` : Move to Upper pane
-* `Prefix, l` : Move to Right pane
+| Key                       | Binding                                | Behavior                                        |
+| :------------------------ | :------------------------------------- | :---------------------------------------------- |
+| `Prefix, c`               | `new-window -c "#{pane_current_path}"` | Open a new window in the current pane directory |
+| `Prefix, C`               | `new-session`                          | Create a new session                            |
+| `Prefix, Tab`             | `last-window`                          | Switch to the previously active window          |
+| `Alt + Shift + H`         | `previous-window`                      | Switch to previous window (no prefix)           |
+| `Alt + Shift + L`         | `next-window`                          | Switch to next window (no prefix)               |
+| `Prefix, <` / `Prefix, >` | `swap-window -d -t -1` / `+1`          | Move active window left / right (repeatable)    |
+| `Prefix, X`               | `confirm-before ... kill-session`      | Confirm and kill the current session            |
+| `Prefix, r`               | `source-file ~/.config/tmux/tmux.conf` | Reload config and display confirmation message  |
 
-#### 🔸 Pane Resizing
-Press `Prefix` once, then press and hold **Shift + [H/J/K/L]**. The `-r` repeatable flag is enabled, allowing you to fine-tune the sizes by tapping the directions continuously without hitting the Prefix again.
-* `Prefix, H` : Resize pane boundary to the Left (by 5 cells)
-* `Prefix, L` : Resize pane boundary to the Right (by 5 cells)
-* `Prefix, K` : Resize pane boundary Upward (by 5 cells)
-* `Prefix, J` : Resize pane boundary Downward (by 5 cells)
+Built-in Tmux session/window commands remain default (`Prefix, s` session tree, `Prefix, w` window tree, `Prefix, (` / `)` previous/next session, `Prefix, z` toggle pane zoom).
 
----
+### Splits & Layout
 
-### 3. Vim-Style Copy Mode & Clipboard
-Full integration with system clipboards utilizing standard Vim navigation controls.
+Default `%` and `"` split bindings are unbound.
 
-* **Enter Copy Mode:** Press `Prefix, v` (or default `Prefix, [`).
+| Key          | Binding                                          | Behavior                                                  |
+| :----------- | :----------------------------------------------- | :-------------------------------------------------------- |
+| `Prefix, \|` | `split-window -h -c "#{pane_current_path}"`      | Split pane horizontally (left/right) in current directory |
+| `Prefix, -`  | `split-window -v -c "#{pane_current_path}"`      | Split pane vertically (top/bottom) in current directory   |
+| `Prefix, D`  | `split-window -v -l 28% -c ... ; select-pane -U` | Create a 28% bottom split and keep focus on the top pane  |
 
-Once the status bar at the top changes to the Purple **VISUAL** banner, use the following keys to browse buffer history and copy data:
+### Pane Navigation & Resizing
 
-| Keybinding | Action |
-| :--- | :--- |
-| `h`, `j`, `k`, `l` | Standard character-by-character navigation (Left, Down, Up, Right). |
-| `u` / `d` | Scroll Up / Scroll Down by half a page (Fast history review). |
-| `w` / `b` | Skip Forward / Backward by a full word. |
-| `e` | Jump directly to the end of the current word. |
-| `v` | Begin text selection (Behaves exactly like `v` in Vim Visual Mode). |
-| `V` | Begin line selection (Behaves exactly like `V` in Vim Visual Line Mode). |
-| `Ctrl + v` | Toggle rectangular block selection (Visual Block Mode). |
-| `y` | **Yank (Copy)** selected text to the system clipboard and exit Copy Mode. |
+| Key                                 | Behavior                                                                                                                                                                                                      |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Ctrl+w` then `h` / `j` / `k` / `l` | Navigate panes via `winnav` table in shell panes; when running `vim`, `nvim`, `view`, or `fzf`, `Ctrl+w` is forwarded directly to the application (paired with Neovim `lua/config/tmux.lua` and Vim `.vimrc`) |
+| `Ctrl+w` then `w`                   | Cycle to the next pane in shell panes                                                                                                                                                                         |
+| `Ctrl+w` then `Ctrl+w`              | Send literal `Ctrl+w` to the shell (`backward-kill-word`)                                                                                                                                                     |
+| `Prefix, h` / `j` / `k` / `l`       | Select pane Left / Down / Up / Right                                                                                                                                                                          |
+| `Prefix, H` / `J` / `K` / `L`       | Resize pane Left / Down / Up / Right by 5 cells (repeatable)                                                                                                                                                  |
 
----
+### Copy Mode (`vi`)
 
-### 4. System & Core Utilities
-* `Prefix, r` : Hot-reload the `tmux.conf` configuration file without destroying active sessions. Triggers a transient `"Reloaded tmux config!"` notification message.
-* **Full Mouse Support:** Enabled (`on`). You can natively scroll through log buffers, click to shift pane focus, or drag pane borders to resize layouts.
-* **Instant Escape Response:** The key escape delay is bound directly to `0ms`, resolving lagging inputs when handling keystrokes in Neovim.
+| Key         | Mode           | Behavior                                                            |
+| :---------- | :------------- | :------------------------------------------------------------------ |
+| `Prefix, v` | Prefix         | Enter copy mode                                                     |
+| `v`         | `copy-mode-vi` | Begin character selection                                           |
+| `y`         | `copy-mode-vi` | Copy selection to clipboard (`set-clipboard on`) and exit copy mode |
+| `u` / `d`   | `copy-mode-vi` | Scroll half-page up / down                                          |
 
----
+Built-in `copy-mode-vi` keys (`V`, `Ctrl+v`, `h/j/k/l`, `w/b/e`, `g/G`, `Esc`) are unchanged.
 
-## 🎨 Dynamic Top Status Bar UI (Synchronized with Neovim Bufferline & Lualine)
+### Native `fzf` Popups
 
-The status bar is locked to the **Top** edge to avoid visual collision with Neovim’s bottom statuslines, styled 1-to-1 with Neovim’s **Bufferline (VS Code Flat Square Tabs)** and **Lualine Graphite Theme**:
+Both popups set `TMUX_POPUP=1` (used by `.zshrc` to skip the `fastfetch` banner) and require `fzf`.
 
-* ⬜ **NORMAL:** Pure graphite white island (`NORMAL`, matching Neovim `normal.a` `#e4e4e7`).
-* 🟨 **PREFIX:** Amber yellow alert island (`PREFIX`, matching Neovim `insert.a` `#f59e0b`).
-* 🟪 **VISUAL:** Purple copy/visual mode island (`VISUAL`, matching Neovim `visual.a` `#c084fc`).
-* 🖥️ **Session Badge:** Charcoal zinc island (`#S`, matching Neovim `section b` `#27272a`).
-* 🗂️ **Bufferline-Synced Window Tabs:**
-  * **Active:** Charcoal zinc surface (`#27272a`) with a Graphite White left accent indicator (`▎` `#e4e4e7`), bold stark white title (`#f4f4f5`), and a status dot (`●`) when the pane is zoomed.
-  * **Inactive:** Pure terminal transparency (`bg=default`), subtle ash gray index (`#71717a`), and muted silver title (`#a1a1aa`).
-* 🕒 **High-Contrast Connected Date & Time:** Seamless dual-tone monochrome block anchored at the top-right corner:
-  * **Date:** Charcoal zinc block (`#27272a`) with bold white text (`%d/%m/%Y`).
-  * **Clock:** Stark Graphite White block (`#e4e4e7`) with bold dark charcoal digits (`%H:%M`), creating a clean mirrored balance with the left-hand NORMAL badge.
+| Key         | Script                   | Behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| :---------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Prefix, f` | `scripts/sessionizer.sh` | Opens an 82% x 78% popup listing active Tmux sessions and project directories (depth 1-2 via `fd`, fallback `find`) with window / `git status` preview. Switches to an existing session or creates a named session in the selected directory. Default search roots: `~/Documents/Projects`, `~/Documents/projects`, `/run/media/$USER/data/home/Documents/projects`, `~/.config` (override with colon-separated `TMUX_SESSIONIZER_PATHS`). Also accepts a directory argument directly: `sessionizer.sh <dir>`. |
+| `Prefix, u` | `scripts/open-url.sh`    | Opens an 80% x 55% popup capturing the last 500 lines of the current pane (`capture-pane -p -J` to join wrapped lines), extracts `http://` and `https://` URLs, strips trailing punctuation, and opens the selected URL via `xdg-open` (or `open` on macOS).                                                                                                                                                                                                                                                   |
+
+## Status Bar & Styling
+
+- **Position & refresh:** `status-position bottom`, `status-interval 60`, `status-justify left`, `bg=default` across the entire status bar.
+- **Left (`status-left`):** Displays active state followed by session name (`#S` in `#cdd6f4`):
+  - `NAV` (`#89dceb`) when `client_key_table == winnav` (`Ctrl+w`)
+  - `PREFIX` (`#f9e2af`) when `client_prefix` is active (`Ctrl+b`)
+  - `VISUAL` (`#cba6f7`) when `pane_in_mode` is active (copy mode)
+  - `TMUX` (`#89b4fa`) in normal state
+- **Window list:**
+  - Active: `#I` (`#89b4fa`) + `#W` (`#cdd6f4`) with `bold,underscore`, plus `[Z]` (`#f9e2af`) when `window_zoomed_flag` is set.
+  - Inactive: `#I` (`#585b70`) + `#W` (`#6c7086`), separated by 3 spaces.
+- **Right (`status-right`):** `%a %d/%m/%Y` (`#6c7086`) and `%H:%M` (`#89dceb`, bold).
+- **Borders & overlays:** Inactive pane border `#313244`, active pane border `#89b4fa`, popup border `#45475a` (`rounded`), popup body `bg=default fg=#cdd6f4`, copy selection `bg=#cba6f7 fg=#11111b`, messages `bg=default fg=#f9e2af`.
