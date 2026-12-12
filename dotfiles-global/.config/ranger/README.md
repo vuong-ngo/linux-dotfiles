@@ -1,18 +1,44 @@
-# 📂 Ranger Configuration (Zero-Plugin Native Vim & Transparent Graphite)
+# Ranger Configuration (Zero-Plugin Native Vim & Transparent Graphite)
 
-Minimal, **zero-plugin** `ranger` configuration keeping **100% core native keybindings** (zero custom `map` remaps). Features 100% transparent terminal background (`colorschemes/graphite.py`) synced with `vim-stack` (`.vimrc`), `tmux.conf`, and `visidata`, minimal delta `rc.conf`, and clean `rifle.conf` (`$EDITOR` for text/code, `xdg-open` by default for everything else).
+Minimal, **zero-plugin** `ranger` configuration keeping **100% core native keybindings** (zero custom `map` remaps, zero custom scripts). Features 100% transparent terminal background (`colorschemes/graphite.py`) synced with `vim-stack` (`.vimrc` / Neovim) and `tmux.conf`, minimal delta `rc.conf`, and clean `rifle.conf`.
 
 ---
 
-## 🛠️ Setup
+## Directory Structure
 
-Symlink into `~/.config/ranger`:
+```text
+~/.config/ranger/
+├── rc.conf                   # Minimal settings over stock defaults (zero custom key remaps)
+├── rifle.conf                # File opener ($EDITOR for text/code, xdg-open for desktop media)
+├── colorschemes/
+│   └── graphite.py           # 100% transparent Graphite theme synced with Tmux & Neovim
+└── README.md                 # Documentation and keybindings reference
+```
+
+---
+
+## Setup & Dependencies
+
+### 1. Symlink or Copy Config
 
 ```bash
 ln -sfnT ~/dotfiles/dotfiles-global/.config/ranger ~/.config/ranger
 ```
 
-### Optional: Auto-`cd` into Last Visited Directory on Exit (Pure Zsh, No Plugins)
+### 2. Recommended Dependencies (Arch Linux)
+
+```bash
+sudo pacman -S --needed ranger file tar libarchive zip unzip 7zip zstd xz gzip bzip2 python-pillow wl-clipboard
+```
+
+| Category          | Packages (Arch Linux)                                                                 | Role                                                      |
+| :---------------- | :------------------------------------------------------------------------------------ | :-------------------------------------------------------- |
+| **Core**          | `ranger`, `file`                                                                      | File manager and MIME type detection                      |
+| **Archives**      | `tar`, `libarchive` (`bsdtar`), `zip`, `unzip`, `7zip`, `zstd`, `xz`, `gzip`, `bzip2` | Manual archiving & extraction via Ranger's `!` (`:shell`) |
+| **Clipboard**     | `wl-clipboard` (Wayland) / `xclip` (X11)                                              | System clipboard copy (`yp`, `yd`, `yn`)                  |
+| **Image Preview** | `python-pillow`                                                                       | Inline Kitty image previews (toggle with `zi`)            |
+
+### Optional: Auto-`cd` into Last Visited Directory on Exit (Pure Zsh)
 
 Add this function to `~/.zshrc` if you want quitting `r` to keep your shell in the visited directory:
 
@@ -28,43 +54,59 @@ r() {
 }
 ```
 
-### Optional: Inline Kitty Image Previews
+---
 
-Disabled by default so `ranger` never fails on machines without `python-pillow`:
+## Manual Archiving & Extraction (`!` / `:shell`)
 
-```bash
-sudo pacman -S python-pillow
-```
+Mark files with `Space` (or `V` for visual selection), press **`!`** (opens `:shell `), and use Ranger's built-in macros (**`%s`** = all marked items, **`%f`** = item under cursor):
 
-Then press `zi` inside `ranger` to toggle inline image previews (or set `preview_images true` in `rc.conf`).
+### Compress
+
+| Format         | Command after pressing `!`           | Notes                               |
+| :------------- | :----------------------------------- | :---------------------------------- |
+| **`.zip`**     | `zip -r archive.zip %s`              | Universal format                    |
+| **`.tar.gz`**  | `tar -czvf archive.tar.gz %s`        | Standard Linux tarball              |
+| **`.tar.zst`** | `tar --zstd -cvf archive.tar.zst %s` | Fastest compression & decompression |
+| **`.tar.xz`**  | `tar -cJvf archive.tar.xz %s`        | Highest compression ratio           |
+| **`.tar.bz2`** | `tar -cjvf archive.tar.bz2 %s`       | Classic bzip2 tarball               |
+| **`.7z`**      | `7z a archive.7z %s`                 | High-ratio 7-Zip archive            |
+
+### Extract
+
+| Format          | Command after pressing `!` | Notes                                                |
+| :-------------- | :------------------------- | :--------------------------------------------------- |
+| **`.tar.*`**    | `tar -xvf %f`              | GNU `tar` auto-detects `.gz`, `.zst`, `.xz`, `.bz2`  |
+| **`.zip`**      | `unzip %f`                 | Or `unzip %f -d folder/` to extract into a subfolder |
+| **`.7z`**       | `7z x %f`                  | Extracts preserving paths                            |
+| **Any archive** | `bsdtar -xvf %f`           | Handles `.zip`, `.tar.*`, `.7z`, `.iso`, etc.        |
 
 ---
 
-## 📌 Mounted Drives & Pinned Projects (Native Core — No Sidebar Plugin Needed)
+## Mounted Drives & Pinned Projects (Native Core)
 
-Ranger's 3-column Miller layout (`parent | current | preview`) has no persistent Nautilus-style sidebar without plugins, so the raw native workflow uses **built-in mount jumps + instant bookmark popups**:
+Ranger's 3-column Miller layout (`parent | current | preview`) uses built-in mount jumps and instant bookmark overlays:
 
 ### 1. Built-in Mounted Drives Jumps
 
-| Key                       | Destination                 | Notes                                                                       |
-| :------------------------ | :-------------------------- | :-------------------------------------------------------------------------- |
-| `gi`                      | `/run/media/$USER`          | Lists all auto-mounted drives (Arch/udisks2) with live preview on the right |
-| `gm`                      | `/media`                    | Standard media mounts                                                       |
-| `gM`                      | `/mnt`                      | Manual mount points                                                         |
-| `gh` / `gp` / `ge` / `g/` | `~` / `/tmp` / `/etc` / `/` | Core system jumps                                                           |
+| Key                       | Destination                 | Notes                                                          |
+| :------------------------ | :-------------------------- | :------------------------------------------------------------- |
+| `gi`                      | `/run/media/$USER`          | Lists all auto-mounted drives (Arch/udisks2) with live preview |
+| `gm`                      | `/media`                    | Standard media mounts                                          |
+| `gM`                      | `/mnt`                      | Manual mount points                                            |
+| `gh` / `gp` / `ge` / `g/` | `~` / `/tmp` / `/etc` / `/` | Core system jumps                                              |
 
 ### 2. Native Pinned Projects & Drives (Bookmarks)
 
-| Key            | Action                                         | Notes                                                               |
-| :------------- | :--------------------------------------------- | :------------------------------------------------------------------ |
-| `m<key>`       | Pin current directory to `<key>`               | e.g. `mp` (projects), `md` (dotfiles), `m1` (data drive)            |
-| `'` or `` ` `` | Open pinned list popup & press `<key>` to jump | Instant overlay of all pinned projects/drives (zero screen clutter) |
-| `''`           | Toggle back to previous directory              | Like `cd -`                                                         |
-| `um<key>`      | Unpin bookmark `<key>`                         | Stored as plain text in `~/.local/share/ranger/bookmarks`           |
+| Key            | Action                                         | Notes                                                     |
+| :------------- | :--------------------------------------------- | :-------------------------------------------------------- |
+| `m<key>`       | Pin current directory to `<key>`               | e.g. `mp` (projects), `md` (dotfiles), `m1` (data drive)  |
+| `'` or `` ` `` | Open pinned list popup & press `<key>` to jump | Instant overlay of all pinned projects/drives             |
+| `''`           | Toggle back to previous directory              | Like `cd -`                                               |
+| `um<key>`      | Unpin bookmark `<key>`                         | Stored as plain text in `~/.local/share/ranger/bookmarks` |
 
 ---
 
-## ⌨️ Core Native Keybindings Reference
+## Core Native Keybindings Reference
 
 ### Navigation & Scrolling
 
@@ -79,17 +121,18 @@ Ranger's 3-column Miller layout (`parent | current | preview`) has no persistent
 
 ### File Operations
 
-| Key                        | Action                                                                       |
-| :------------------------- | :--------------------------------------------------------------------------- |
-| `E`                        | Edit File in `$EDITOR` (`nvim`/`vim`)                                        |
-| `r`                        | Open With… (e.g., `r` → type `vd` to open in VisiData)                       |
-| `:mkdir <name>` / `F7`     | Create Directory                                                             |
-| `:touch <name>` / `Insert` | Create Empty File                                                            |
-| `cw` / `a` / `A` / `I`     | Rename (Fresh / Append / End / Start)                                        |
-| `Space` / `v` / `V`        | Mark File / Invert All / Visual Select (`uv` clears)                         |
-| `yy` / `dd` / `pp`         | Copy / Cut / Paste (`ud` / `uy` cancels)                                     |
-| `dD`                       | Permanent Delete (with `confirm_on_delete always`)                           |
-| `yp` / `yd` / `yn`         | Copy Full Path / Dir / Filename to OS Clipboard (`wl-copy`/`xclip`/`pbcopy`) |
+| Key                        | Action                                                           |
+| :------------------------- | :--------------------------------------------------------------- |
+| `E`                        | Edit File in `$EDITOR` (`nvim`/`vim`)                            |
+| `r`                        | Open With... (e.g., `r` → type `vd` to open in VisiData)         |
+| `:mkdir <name>` / `F7`     | Create Directory                                                 |
+| `:touch <name>` / `Insert` | Create Empty File                                                |
+| `cw` / `a` / `A` / `I`     | Rename (Fresh / Append / End / Start)                            |
+| `Space` / `v` / `V`        | Mark File / Invert All / Visual Select (`uv` clears)             |
+| `yy` / `dd` / `pp`         | Copy / Cut / Paste (`ud` / `uy` cancels)                         |
+| `dD`                       | Permanent Delete (with `confirm_on_delete always`)               |
+| `yp` / `yd` / `yn`         | Copy Full Path / Dir / Filename to OS Clipboard                  |
+| `!`                        | Run shell command with `%s` (marked files) / `%f` (current file) |
 
 ### Search, Filter, Tabs & Toggles
 
@@ -100,6 +143,7 @@ Ranger's 3-column Miller layout (`parent | current | preview`) has no persistent
 | `zf`                      | Filter Current Directory by Regex (empty `zf` clears)    |
 | `zh` / `Ctrl+H`           | Toggle Hidden Files (Dotfiles)                           |
 | `zi`                      | Toggle Image Preview (Kitty protocol)                    |
+| `w`                       | View Background Task Queue                               |
 | `gn` / `gc` / `gt` / `gT` | New Tab / Close Tab / Next / Prev Tab (`Alt+1..9` jumps) |
 | `S`                       | Spawn Subshell in Current Directory                      |
 | `q` / `Q`                 | Quit Current Tab / Quit All                              |
