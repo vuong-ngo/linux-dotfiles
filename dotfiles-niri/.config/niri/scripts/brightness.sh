@@ -6,7 +6,7 @@
 # ============================================================
 
 show_help() {
-  cat <<EOF
+    cat <<EOF
 Usage: $(basename "$0") <up|down|set VALUE> [OPTION]
 
 Description:
@@ -26,36 +26,36 @@ EOF
 }
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" || -z "${1:-}" ]]; then
-  show_help
-  exit 0
+    show_help
+    exit 0
 fi
 
 case "$1" in
 up)
-  brightnessctl -e4 -n2 set 1%+ >/dev/null 2>&1
-  ;;
+    brightnessctl -e4 -n2 set 1%+ >/dev/null 2>&1
+    ;;
 down)
-  brightnessctl -e4 -n2 set 1%- >/dev/null 2>&1
-  ;;
+    brightnessctl -e4 -n2 set 1%- >/dev/null 2>&1
+    ;;
 set)
-  if [ -n "${2:-}" ]; then
-    brightnessctl set "$2" >/dev/null 2>&1
-  else
-    echo "Error: Missing percentage/value for set"
-    exit 1
-  fi
-  ;;
+    if [ -n "${2:-}" ]; then
+        brightnessctl set "$2" >/dev/null 2>&1
+    else
+        echo "Error: Missing percentage/value for set"
+        exit 1
+    fi
+    ;;
 *)
-  echo "Invalid command: $1"
-  show_help
-  exit 1
-  ;;
+    echo "Invalid command: $1"
+    show_help
+    exit 1
+    ;;
 esac
 
 CURRENT=$(brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d '%')
 
 notify-send -e -a "Display" -t 1200 \
-  -h string:x-canonical-private-synchronous:display-brightness \
-  -h int:value:"$CURRENT" \
-  -i display-brightness-symbolic \
-  "Brightness" "${CURRENT}%"
+    -h string:x-canonical-private-synchronous:display-brightness \
+    -h int:value:"$CURRENT" \
+    -i display-brightness-symbolic \
+    "Brightness" "${CURRENT}%"
