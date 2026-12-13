@@ -28,7 +28,7 @@ from ranger.gui.color import (
 )
 from ranger.gui.colorscheme import ColorScheme
 
-HAS_256 = curses.tigetnum('colors') >= 256
+HAS_256 = curses.tigetnum("colors") >= 256
 
 # Palette (256-color Graphite/Catppuccin Mocha with 8/16-color fallback)
 C_TEXT = 253 if HAS_256 else white
