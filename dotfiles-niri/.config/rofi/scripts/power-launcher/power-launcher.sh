@@ -44,28 +44,28 @@ chosen=$(printf '%s\n' "$lock" "$sleep_opt" "$hibernate" "$logout" "$reboot" "$s
     rofi -dmenu -no-custom -theme "$theme" -theme-str "$override") || exit 0
 
 case "$chosen" in
-    "$lock")
-        lock_screen
-        ;;
-    "$logout")
-        niri msg action quit --skip-confirmation
-        ;;
-    "$sleep_opt")
-        swaync-client -cp &
-        lock_screen &
-        sleep 0.5
-        systemctl suspend
-        ;;
-    "$hibernate")
-        swaync-client -cp &
-        lock_screen &
-        sleep 0.5
-        systemctl hibernate
-        ;;
-    "$reboot")
-        systemctl reboot
-        ;;
-    "$shutdown")
-        systemctl poweroff
-        ;;
+"$lock")
+    lock_screen
+    ;;
+"$logout")
+    niri msg action quit --skip-confirmation
+    ;;
+"$sleep_opt")
+    swaync-client -cp &
+    lock_screen &
+    sleep 0.5
+    systemctl suspend
+    ;;
+"$hibernate")
+    swaync-client -cp &
+    lock_screen &
+    sleep 0.5
+    systemctl hibernate
+    ;;
+"$reboot")
+    systemctl reboot
+    ;;
+"$shutdown")
+    systemctl poweroff
+    ;;
 esac
