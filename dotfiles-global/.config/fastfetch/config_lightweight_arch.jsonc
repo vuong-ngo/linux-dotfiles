@@ -5,22 +5,22 @@
     "padding": {
       "top": 2,
       "left": 2,
-      "right": 3
+      "right": 3,
     },
     "color": {
       "1": "magenta",
-      "2": "magenta"
-    }
+      "2": "magenta",
+    },
   },
   "display": {
     "separator": " 󰁔  ",
     "color": {
-      "keys": "magenta"
+      "keys": "magenta",
     },
     "size": {
       "ndigits": 0,
-      "maxPrefix": "MB"
-    }
+      "maxPrefix": "MB",
+    },
   },
   "modules": [
     "break",
@@ -29,54 +29,54 @@
       "color": {
         "user": "magenta",
         "at": "white",
-        "host": "magenta"
-      }
+        "host": "magenta",
+      },
     },
     "separator",
     {
       "type": "os",
       "key": " OS",
-      "format": "{2}"
+      "format": "{2}",
     },
     {
       "type": "kernel",
-      "key": " Kernel"
+      "key": " Kernel",
     },
     {
       "type": "packages",
-      "key": "󰏗 Packages"
+      "key": "󰏗 Packages",
     },
     {
       "type": "shell",
-      "key": " Shell"
+      "key": " Shell",
     },
     {
       "type": "wm",
-      "key": " WM"
+      "key": " WM",
     },
     {
       "type": "terminal",
-      "key": " Terminal"
+      "key": " Terminal",
     },
     {
       "type": "memory",
-      "key": "󰍛 Memory"
+      "key": "󰍛 Memory",
     },
     {
       "type": "uptime",
-      "key": " Uptime"
+      "key": " Uptime",
     },
     {
       "type": "battery",
-      "key": " Battery"
+      "key": " Battery",
     },
     {
       "type": "custom",
-      "format": "───────────────────────────────────"
+      "format": "───────────────────────────────────",
     },
     {
-      "type": "colors"
+      "type": "colors",
     },
-    "break"
-  ]
+    "break",
+  ],
 }

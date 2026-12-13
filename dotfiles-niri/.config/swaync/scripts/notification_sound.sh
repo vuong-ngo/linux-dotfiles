@@ -6,9 +6,9 @@
 
 # Skip system OSD / internal notifications before spawning any subprocess
 case "${SWAYNC_APP_NAME:-}" in
-    swaync|Audio|Display|Battery|Network|Power|Niri|Clipboard|Wallpaper)
-        exit 0
-        ;;
+swaync | Audio | Display | Battery | Network | Power | Niri | Clipboard | Wallpaper)
+    exit 0
+    ;;
 esac
 
 # Do not play if Do Not Disturb (DND) is active
@@ -30,8 +30,8 @@ fi
 
 # Play sound
 if command -v canberra-gtk-play &>/dev/null; then
-    canberra-gtk-play -i "$sound_name" 2>/dev/null || \
-    pw-play "$sound_file" 2>/dev/null || true
+    canberra-gtk-play -i "$sound_name" 2>/dev/null ||
+        pw-play "$sound_file" 2>/dev/null || true
 elif command -v pw-play &>/dev/null; then
     pw-play "$sound_file" 2>/dev/null || true
 fi
