@@ -1,6 +1,6 @@
 # Tmux Configuration
 
-Configuration files for Tmux (`~/.config/tmux`), using zero Tmux plugins (no TPM) and Catppuccin Mocha transparent styling (`bg=default`).
+Tmux configuration (`~/.config/tmux`) using built-in Tmux options, `fzf` popup scripts, and terminal ANSI colors with transparent background (`bg=default`).
 
 ## Files
 
@@ -91,14 +91,16 @@ Both popups set `TMUX_POPUP=1` (used by `.zshrc` to skip the `fastfetch` banner)
 
 ## Status Bar & Styling
 
-- **Position & refresh:** `status-position bottom`, `status-interval 60`, `status-justify left`, `bg=default` across the entire status bar.
-- **Left (`status-left`):** Displays active state followed by session name (`#S` in `#cdd6f4`):
-  - `NAV` (`#89dceb`) when `client_key_table == winnav` (`Ctrl+w`)
-  - `PREFIX` (`#f9e2af`) when `client_prefix` is active (`Ctrl+b`)
-  - `VISUAL` (`#cba6f7`) when `pane_in_mode` is active (copy mode)
-  - `TMUX` (`#89b4fa`) in normal state
+Uses `bg=default` and terminal ANSI color slots (`terminal`, `colour0`..`colour14`) so Tmux inherits the active terminal palette:
+
+- **Layout:** `status-position bottom`, `status-interval 10`, `status-justify left`, `status-style "bg=default,fg=colour7"`.
+- **Left (`status-left`):** Leading diamond `◆`, session name (`#S`, `fg=terminal,bold`), and `·` separator (`colour8`). Mode changes update the color of `◆`:
+  - Normal: `colour4`
+  - Prefix (`Ctrl+b`): `colour3`
+  - Copy mode (`pane_in_mode`): `colour5`
+  - `winnav` (`Ctrl+w`): `colour14`
 - **Window list:**
-  - Active: `#I` (`#89b4fa`) + `#W` (`#cdd6f4`) with `bold,underscore`, plus `[Z]` (`#f9e2af`) when `window_zoomed_flag` is set.
-  - Inactive: `#I` (`#585b70`) + `#W` (`#6c7086`), separated by 3 spaces.
-- **Right (`status-right`):** `%a %d/%m/%Y` (`#6c7086`) and `%H:%M` (`#89dceb`, bold).
-- **Borders & overlays:** Inactive pane border `#313244`, active pane border `#89b4fa`, popup border `#45475a` (`rounded`), popup body `bg=default fg=#cdd6f4`, copy selection `bg=#cba6f7 fg=#11111b`, messages `bg=default fg=#f9e2af`.
+  - Active: `#I` (`colour4,bold`) + `#W` (`terminal,bold`) + `[Z]` (`colour3`) when zoomed.
+  - Inactive: `#I` (`colour0`) + `#W` (`colour8`) + `[Z]` (zoom), `●` (`colour1`, bell), or `●` (`colour3`, activity).
+- **Right (`status-right`):** `SYNC` (`colour3`, when `pane_synchronized`), `#{pane_index}/#{window_panes}` (`colour5`, when >1 pane), current directory basename (`colour7`), hostname (`colour4`, when `SSH_CONNECTION` is set), `%a %d/%m/%Y` (`colour7`), and `%H:%M` (`colour14,bold`).
+- **Borders & overlays:** `pane-border-lines single`, inactive border `colour8`, active border `colour4`, rounded popup border `colour4`, popup body `bg=default fg=terminal`, copy selection `fg=colour5,reverse,bold`, copy matches `bg=colour0 fg=colour3` and `fg=colour6,reverse,bold`, messages `bg=default fg=colour3` (`colour14` in command prompt).

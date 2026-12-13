@@ -29,7 +29,7 @@ fi
 # Search roots (override with colon-separated TMUX_SESSIONIZER_PATHS)
 declare -a roots=()
 if [[ -n "${TMUX_SESSIONIZER_PATHS:-}" ]]; then
-    IFS=':' read -r -a roots <<< "$TMUX_SESSIONIZER_PATHS"
+    IFS=':' read -r -a roots <<<"$TMUX_SESSIONIZER_PATHS"
 else
     for candidate in \
         "$HOME/Documents/Projects" \
@@ -43,25 +43,25 @@ fi
 build_entries() {
     # 1. Active Tmux sessions
     if tmux list-sessions -F '#{session_name}' 2>/dev/null | grep -q .; then
-        tmux list-sessions -F '#{session_name}	#{session_windows}w | #{?session_attached,attached,detached}' 2>/dev/null \
-            | awk -F'\t' '{ printf "SESSION\t%s\t%s\n", $1, $2 }'
+        tmux list-sessions -F '#{session_name}	#{session_windows}w | #{?session_attached,attached,detached}' 2>/dev/null |
+            awk -F'\t' '{ printf "SESSION\t%s\t%s\n", $1, $2 }'
     fi
 
     # 2. Project directories (depth 1-2)
     if [[ ${#roots[@]} -gt 0 ]]; then
         if command -v fd >/dev/null 2>&1; then
-            fd --type d --min-depth 1 --max-depth 2 --exclude .git --exclude node_modules --exclude .venv --exclude target . "${roots[@]}" 2>/dev/null \
-                | sed 's:/$::' \
-                | sort -u \
-                | awk -v home="$HOME" '{
+            fd --type d --min-depth 1 --max-depth 2 --exclude .git --exclude node_modules --exclude .venv --exclude target . "${roots[@]}" 2>/dev/null |
+                sed 's:/$::' |
+                sort -u |
+                awk -v home="$HOME" '{
                     disp = $0
                     if (index(disp, home "/") == 1) disp = "~" substr(disp, length(home) + 1)
                     printf "PROJECT\t%s\t%s\n", disp, $0
                 }'
         else
-            find "${roots[@]}" -mindepth 1 -maxdepth 2 -type d -not -path '*/.*' 2>/dev/null \
-                | sort -u \
-                | awk -v home="$HOME" '{
+            find "${roots[@]}" -mindepth 1 -maxdepth 2 -type d -not -path '*/.*' 2>/dev/null |
+                sort -u |
+                awk -v home="$HOME" '{
                     disp = $0
                     if (index(disp, home "/") == 1) disp = "~" substr(disp, length(home) + 1)
                     printf "PROJECT\t%s\t%s\n", disp, $0
@@ -101,8 +101,8 @@ selection="$(
         --border=none \
         --preview="$preview_cmd" \
         --preview-window='right:52%:wrap:border-left' \
-        --color='bg:-1,bg+:#1e2030,fg:#a6adc8,fg+:#cdd6f4,hl:#cba6f7,hl+:#cba6f7,prompt:#89b4fa,pointer:#89b4fa,marker:#a6e3a1,header:#6c7086,border:#45475a,info:#6c7086' \
-        || true
+        --color='bg:-1,bg+:#1e2030,fg:#a6adc8,fg+:#cdd6f4,hl:#cba6f7,hl+:#cba6f7,prompt:#89b4fa,pointer:#89b4fa,marker:#a6e3a1,header:#6c7086,border:#89b4fa,info:#6c7086' ||
+        true
 )"
 
 [[ -z "$selection" ]] && exit 0

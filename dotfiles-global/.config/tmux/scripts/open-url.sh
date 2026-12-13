@@ -11,12 +11,12 @@ capture_args=(capture-pane -p -J -S -500)
 [[ -n "$pane_id" ]] && capture_args=(-t "$pane_id" "${capture_args[@]}")
 
 urls="$(
-    tmux "${capture_args[@]}" 2>/dev/null \
-        | grep -oE 'https?://[^[:space:]<>"{}|\\^`]+' \
-        | sed -E 's/[.,;:!?)>\]"'\'']+$//' \
-        | tac \
-        | awk '!seen[$0]++' \
-        || true
+    tmux "${capture_args[@]}" 2>/dev/null |
+        grep -oE 'https?://[^[:space:]<>"{}|\\^`]+' |
+        sed -E 's/[.,;:!?)>\]"'\'']+$//' |
+        tac |
+        awk '!seen[$0]++' ||
+        true
 )"
 
 if [[ -z "$urls" ]]; then
@@ -35,8 +35,8 @@ selected="$(
         --header='Enter: Open in browser  |  Esc: Cancel' \
         --layout=reverse \
         --border=none \
-        --color='bg:-1,bg+:#1e2030,fg:#a6adc8,fg+:#cdd6f4,hl:#cba6f7,hl+:#cba6f7,prompt:#89b4fa,pointer:#89b4fa,header:#6c7086,border:#45475a,info:#6c7086' \
-        || true
+        --color='bg:-1,bg+:#1e2030,fg:#a6adc8,fg+:#cdd6f4,hl:#cba6f7,hl+:#cba6f7,prompt:#89b4fa,pointer:#89b4fa,header:#6c7086,border:#89b4fa,info:#6c7086' ||
+        true
 )"
 
 [[ -z "$selected" ]] && exit 0
