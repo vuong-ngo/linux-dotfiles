@@ -8,12 +8,12 @@ set -euo pipefail
 
 pane_id="${1:-}"
 capture_args=(capture-pane -p -J -S -500)
-[[ -n "$pane_id" ]] && capture_args=(-t "$pane_id" "${capture_args[@]}")
+[[ -n "$pane_id" ]] && capture_args+=(-t "$pane_id")
 
 urls="$(
     tmux "${capture_args[@]}" 2>/dev/null |
         grep -oE 'https?://[^[:space:]<>"{}|\\^`]+' |
-        sed -E 's/[.,;:!?)>\]"'\'']+$//' |
+        sed -E "s/[].,;:!?)>\"']+\$//" |
         tac |
         awk '!seen[$0]++' ||
         true
