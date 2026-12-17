@@ -1,6 +1,6 @@
 # Tmux Configuration
 
-Tmux configuration (`~/.config/tmux`) using built-in Tmux options, `fzf` popup scripts, and terminal ANSI colors with transparent background (`bg=default`).
+Tmux configuration (`~/.config/tmux`) using built-in Tmux options, `fzf` popup scripts, and a minimal Catppuccin Mocha truecolor UI with a terminal-matched status bar and ASCII separators (zero tmux plugins).
 
 ## Files
 
@@ -8,7 +8,7 @@ Tmux configuration (`~/.config/tmux`) using built-in Tmux options, `fzf` popup s
 ~/.config/tmux/
 ├── tmux.conf
 ├── scripts/
-│   ├── sessionizer.sh   # fzf session/project switcher (Prefix + f)
+│   ├── sessionizer.sh   # fzf project directory picker (Prefix + f)
 │   └── open-url.sh      # fzf URL extractor/opener from pane history (Prefix + u)
 └── README.md
 ```
@@ -28,7 +28,8 @@ Reload an existing Tmux server with `Prefix + r` (`Ctrl+b` then `r`).
 
 - **Prefix:** `Ctrl+b` (Tmux default, not remapped).
 - **Terminal capabilities:** `default-terminal "tmux-256color"`, `allow-passthrough all`, `extended-keys on` (`csi-u`), `focus-events on`, and `terminal-features` (`RGB`, `usstyle`, `extkeys`) for `xterm-kitty`, `xterm-ghostty`, `foot*`, and `xterm-256color`.
-- **Behavior:** `escape-time 0`, `mode-keys vi`, `mouse on`, `set-clipboard on`, `history-limit 10000`, `display-time 2000`, `renumber-windows on`, `detach-on-destroy off`, `base-index 1`, `pane-base-index 1`.
+- **Behavior:** `escape-time 0`, `mode-keys vi`, `mouse on`, `set-clipboard on`, `history-limit 50000`, `display-time 2000`, `renumber-windows on`, `detach-on-destroy off`, `base-index 1`, `pane-base-index 1`.
+- **Window management:** `set-titles on` (window title `#S:#I:#W - #T`), `visual-activity off`, `visual-bell off`, `monitor-activity on`, `allow-rename off`, and `aggressive-resize on`.
 
 ## Keybindings
 
@@ -65,7 +66,8 @@ Default `%` and `"` split bindings are unbound.
 | :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Ctrl+w` then `h` / `j` / `k` / `l` | Navigate panes via `winnav` table in shell panes; when running `vim`, `nvim`, `view`, or `fzf`, `Ctrl+w` is forwarded directly to the application (paired with Neovim `lua/config/tmux.lua` and Vim `.vimrc`) |
 | `Ctrl+w` then `w`                   | Cycle to the next pane in shell panes                                                                                                                                                                         |
-| `Ctrl+w` then `Ctrl+w`              | Send literal `Ctrl+w` to the shell (`backward-kill-word`)                                                                                                                                                     |
+| `Ctrl+w` then `Ctrl+w`              | Send literal `Ctrl+w` to the shell (`backward-kill-word`) and return to the root key table                                                                                                                    |
+| `Ctrl+w` then `Esc` / `q`           | Leave the `winnav` key table without sending anything                                                                                                                                                         |
 | `Prefix, h` / `j` / `k` / `l`       | Select pane Left / Down / Up / Right                                                                                                                                                                          |
 | `Prefix, H` / `J` / `K` / `L`       | Resize pane Left / Down / Up / Right by 5 cells (repeatable)                                                                                                                                                  |
 
@@ -86,21 +88,20 @@ Both popups set `TMUX_POPUP=1` (used by `.zshrc` to skip the `fastfetch` banner)
 
 | Key         | Script                   | Behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | :---------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Prefix, f` | `scripts/sessionizer.sh` | Opens an 82% x 78% popup listing active Tmux sessions and project directories (depth 1-2 via `fd`, fallback `find`) with window / `git status` preview. Switches to an existing session or creates a named session in the selected directory. Default search roots: `~/Documents/Projects`, `~/Documents/projects`, `/run/media/$USER/data/home/Documents/projects`, `~/.config` (override with colon-separated `TMUX_SESSIONIZER_PATHS`). Also accepts a directory argument directly: `sessionizer.sh <dir>`. |
+| `Prefix, f` | `scripts/sessionizer.sh` | Opens an 82% x 78% popup listing project directories (depth 1-2 via `fd`, fallback `find`) with `git status` / `ls` preview. `Enter` opens the selected directory in a new tmux window (tab) right after the current tab in the current session, named after the directory; `Ctrl-Y` inserts `cd -- <path>` into the invoking shell pane without running it (or copies the path to the tmux buffer when the pane is not a shell). Default search roots: `~/Documents/Projects`, `~/Documents/projects`, `/run/media/$USER/data/home/Documents/projects`, `~/.config` (override with colon-separated `TMUX_SESSIONIZER_PATHS`). Direct path mode: `sessionizer.sh <pane_id> <dir>` opens a new tab directly. |
 | `Prefix, u` | `scripts/open-url.sh`    | Opens an 80% x 55% popup capturing the last 500 lines of the current pane (`capture-pane -p -J` to join wrapped lines), extracts `http://` and `https://` URLs, strips trailing punctuation, and opens the selected URL via `xdg-open` (or `open` on macOS).                                                                                                                                                                                                                                                   |
 
 ## Status Bar & Styling
 
-Uses `bg=default` and terminal ANSI color slots (`terminal`, `colour0`..`colour14`) so Tmux inherits the active terminal palette:
+Minimal Catppuccin Mocha UI using truecolor hex values. The status bar keeps `bg=default` so it matches the terminal background, the only special glyph is the diamond `◆`, and sections are separated with plain ASCII `|`. Palette values live in `@cat_*` tmux user options:
 
-- **Layout:** `status-position bottom`, `status-interval 10`, `status-justify left`, `status-style "bg=default,fg=colour7"`.
-- **Left (`status-left`):** Leading diamond `◆`, session name (`#S`, `fg=terminal,bold`), and `·` separator (`colour8`). Mode changes update the color of `◆`:
-  - Normal: `colour4`
-  - Prefix (`Ctrl+b`): `colour3`
-  - Copy mode (`pane_in_mode`): `colour5`
-  - `winnav` (`Ctrl+w`): `colour14`
-- **Window list:**
-  - Active: `#I` (`colour4,bold`) + `#W` (`terminal,bold`) + `[Z]` (`colour3`) when zoomed.
-  - Inactive: `#I` (`colour0`) + `#W` (`colour8`) + `[Z]` (zoom), `●` (`colour1`, bell), or `●` (`colour3`, activity).
-- **Right (`status-right`):** `SYNC` (`colour3`, when `pane_synchronized`), `#{pane_index}/#{window_panes}` (`colour5`, when >1 pane), current directory basename (`colour7`), hostname (`colour4`, when `SSH_CONNECTION` is set), `%a %d/%m/%Y` (`colour7`), and `%H:%M` (`colour14,bold`).
-- **Borders & overlays:** `pane-border-lines single`, inactive border `colour8`, active border `colour4`, rounded popup border `colour4`, popup body `bg=default fg=terminal`, copy selection `fg=colour5,reverse,bold`, copy matches `bg=colour0 fg=colour3` and `fg=colour6,reverse,bold`, messages `bg=default fg=colour3` (`colour14` in command prompt).
+- **Status bar:** `status-style "bg=default,fg=#cdd6f4"`, `status-position bottom`, `status-interval 5`, `status-justify left`.
+- **Left status:** diamond `◆`, state label, `|`, and session name (`#S`):
+  - `NORMAL` — blue (`#89b4fa`)
+  - `PREFIX` (`Ctrl+b`) — yellow (`#f9e2af`)
+  - `VISUAL` (`pane_in_mode` / copy mode) — mauve (`#cba6f7`)
+  - `NAV` (`winnav`) — teal (`#94e2d5`)
+- **Window tabs:** `#I:#W` separated by `|`; active window is bold blue on the default background, inactive windows are muted, `[Z]` marks a zoomed window, `!` marks a bell, and `*` marks activity. Windows opened from Project Finder are named after the selected directory and keep that name (`automatic-rename off`).
+- **Right status:** optional `SYNC`, pane count `n/m` when split, current directory basename, optional SSH host `#h`, date, and bold blue time, all separated by `|`.
+- **Borders & overlays:** single pane borders in `#45475a` with bold blue active border `#89b4fa`; single blue popup border with `#1e1e2e` background; copy mode visual selection uses dark text on blue (`#89b4fa`), marked text dark on green (`#a6e3a1`), search matches yellow on surface (`#313244`), current match dark on yellow (`#f9e2af`), and the copy position/mode accent is mauve (`#cba6f7`); messages green (`#a6e3a1`) and command prompt blue (`#89b4fa`); pane-number overlay and clock use blue/surface1.
+- **Requirements:** truecolor terminal (`RGB` terminal features are enabled for kitty, ghostty, foot, and xterm-256color). No Nerd Font is required; the only non-ASCII status glyph is `◆`.
