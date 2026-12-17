@@ -1,6 +1,6 @@
 # Tmux Configuration
 
-Tmux configuration (`~/.config/tmux`) using built-in Tmux options, `fzf` popup scripts, and a minimal Catppuccin Mocha truecolor UI with a terminal-matched status bar and ASCII separators (zero tmux plugins).
+Tmux configuration (`~/.config/tmux`) using built-in Tmux options, `fzf` popup scripts, and a minimal terminal-synced UI with ASCII separators (zero tmux plugins). The UI uses the terminal's ANSI palette and default background/foreground so it follows the active terminal theme.
 
 ## Files
 
@@ -88,20 +88,20 @@ Both popups set `TMUX_POPUP=1` (used by `.zshrc` to skip the `fastfetch` banner)
 
 | Key         | Script                   | Behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | :---------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Prefix, f` | `scripts/sessionizer.sh` | Opens an 82% x 78% popup listing project directories (depth 1-2 via `fd`, fallback `find`) with `git status` / `ls` preview. `Enter` opens the selected directory in a new tmux window (tab) right after the current tab in the current session, named after the directory; `Ctrl-Y` inserts `cd -- <path>` into the invoking shell pane without running it (or copies the path to the tmux buffer when the pane is not a shell). Default search roots: `~/Documents/Projects`, `~/Documents/projects`, `/run/media/$USER/data/home/Documents/projects`, `~/.config` (override with colon-separated `TMUX_SESSIONIZER_PATHS`). Direct path mode: `sessionizer.sh <pane_id> <dir>` opens a new tab directly. |
+| `Prefix, f` | `scripts/sessionizer.sh` | Opens an 82% x 78% popup listing project directories (depth 1-2 via `fd`, fallback `find`) with `git status` / `ls` preview. `Enter` opens the selected directory in a new tmux window (tab) right after the current tab in the current session, named after the directory. Default search roots: `~/Documents/Projects`, `~/Documents/projects`, `/run/media/$USER/data/home/Documents/projects`, `~/.config` (override with colon-separated `TMUX_SESSIONIZER_PATHS`). Direct path mode: `sessionizer.sh <pane_id> <dir>` opens a new tab directly. |
 | `Prefix, u` | `scripts/open-url.sh`    | Opens an 80% x 55% popup capturing the last 500 lines of the current pane (`capture-pane -p -J` to join wrapped lines), extracts `http://` and `https://` URLs, strips trailing punctuation, and opens the selected URL via `xdg-open` (or `open` on macOS).                                                                                                                                                                                                                                                   |
 
 ## Status Bar & Styling
 
-Minimal Catppuccin Mocha UI using truecolor hex values. The status bar keeps `bg=default` so it matches the terminal background, the only special glyph is the diamond `◆`, and sections are separated with plain ASCII `|`. Palette values live in `@cat_*` tmux user options:
+Minimal UI using the terminal's ANSI palette instead of hardcoded hex values. The status bar keeps `bg=default` and `fg=default` so it follows the terminal background and foreground, the only special glyph is the diamond `◆`, and sections are separated with plain ASCII `|`. Palette values live in `@ui_*` tmux user options:
 
-- **Status bar:** `status-style "bg=default,fg=#cdd6f4"`, `status-position bottom`, `status-interval 5`, `status-justify left`.
+- **Status bar:** `status-style "bg=default,fg=default"`, `status-position bottom`, `status-interval 5`, `status-justify left`.
 - **Left status:** diamond `◆`, state label, `|`, and session name (`#S`):
-  - `NORMAL` — blue (`#89b4fa`)
-  - `PREFIX` (`Ctrl+b`) — yellow (`#f9e2af`)
-  - `VISUAL` (`pane_in_mode` / copy mode) — mauve (`#cba6f7`)
-  - `NAV` (`winnav`) — teal (`#94e2d5`)
-- **Window tabs:** `#I:#W` separated by `|`; active window is bold blue on the default background, inactive windows are muted, `[Z]` marks a zoomed window, `!` marks a bell, and `*` marks activity. Windows opened from Project Finder are named after the selected directory and keep that name (`automatic-rename off`).
-- **Right status:** optional `SYNC`, pane count `n/m` when split, current directory basename, optional SSH host `#h`, date, and bold blue time, all separated by `|`.
-- **Borders & overlays:** single pane borders in `#45475a` with bold blue active border `#89b4fa`; single blue popup border with `#1e1e2e` background; copy mode visual selection uses dark text on blue (`#89b4fa`), marked text dark on green (`#a6e3a1`), search matches yellow on surface (`#313244`), current match dark on yellow (`#f9e2af`), and the copy position/mode accent is mauve (`#cba6f7`); messages green (`#a6e3a1`) and command prompt blue (`#89b4fa`); pane-number overlay and clock use blue/surface1.
-- **Requirements:** truecolor terminal (`RGB` terminal features are enabled for kitty, ghostty, foot, and xterm-256color). No Nerd Font is required; the only non-ASCII status glyph is `◆`.
+  - `NORMAL` — ANSI blue (`colour4`)
+  - `PREFIX` (`Ctrl+b`) — ANSI yellow (`colour3`)
+  - `VISUAL` (`pane_in_mode` / copy mode) — ANSI magenta (`colour5`)
+  - `NAV` (`winnav`) — ANSI cyan (`colour6`)
+- **Window tabs:** `#I:#W` separated by `|`; active window is bold ANSI blue on the default background, inactive windows are ANSI bright-black (`colour8`), `[Z]` marks a zoomed window, `!` marks a bell, and `*` marks activity. Windows opened from Project Finder are named after the selected directory and keep that name (`automatic-rename off`).
+- **Right status:** optional `SYNC`, pane count `n/m` when split, current directory basename, optional SSH host `#h`, date, and bold ANSI blue time, all separated by `|`.
+- **Borders & overlays:** single ANSI bright-black pane borders with bold ANSI blue active borders; single ANSI blue popup border on the default background; copy mode visual selection uses ANSI blue, marked text ANSI green, search matches ANSI yellow on ANSI bright-black, current match dark on ANSI yellow, and the copy position/mode accent is ANSI magenta; messages use ANSI green/blue; pane-number overlay and clock use ANSI blue.
+- **Requirements:** a terminal with an ANSI palette (the UI follows it automatically). No Nerd Font is required; the only non-ASCII status glyph is `◆`.
