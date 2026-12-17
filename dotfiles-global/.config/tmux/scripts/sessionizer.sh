@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Tmux Project Directory Finder (Catppuccin Mocha, Zero Tmux Plugins)
+# Tmux Project Directory Finder (Terminal Palette, Zero Tmux Plugins)
 # Lists project directories with live previews.
-# Enter  : open the selected directory in a new tmux window (tab)
-# Ctrl-Y : insert the cd command into the current shell pane without running it
+# Enter : open the selected directory in a new tmux window (tab)
 # ==============================================================================
 set -euo pipefail
 
@@ -29,17 +28,6 @@ if [[ $# -gt 0 && -d "$1" ]]; then
     direct_dir="$(cd "$1" && pwd)"
 fi
 
-pane_command() {
-    tmux display-message -p -t "$1" '#{pane_current_command}' 2>/dev/null || true
-}
-
-pane_is_shell() {
-    case "$1" in
-        sh|bash|zsh|fish|dash|ksh|mksh|ash|nu|elvish|tcsh|csh) return 0 ;;
-        *) return 1 ;;
-    esac
-}
-
 open_new_window() {
     local dir="$1"
     local name session window_id
@@ -61,29 +49,6 @@ open_new_window() {
     else
         tmux display-message "Project Finder: failed to open a new tab in $dir." 2>/dev/null || true
     fi
-}
-
-insert_cd() {
-    local dir="$1"
-    local pane="$target_pane"
-    local cmd quoted
-
-    if [[ -z "$pane" ]] || ! tmux display-message -p -t "$pane" '#{pane_id}' >/dev/null 2>&1; then
-        tmux display-message "Project Finder: no target pane found." 2>/dev/null || true
-        return 0
-    fi
-
-    cmd="$(pane_command "$pane")"
-    if ! pane_is_shell "$cmd"; then
-        # Never inject shell input into an editor or another full-screen app.
-        tmux set-buffer "$dir" >/dev/null 2>&1 || true
-        tmux display-message "Pane is running '${cmd:-unknown}'. Path copied to tmux buffer: $dir" 2>/dev/null || true
-        return 0
-    fi
-
-    printf -v quoted '%q' "$dir"
-    tmux send-keys -t "$pane" -l "cd -- $quoted"
-    tmux select-pane -t "$pane" 2>/dev/null || true
 }
 
 if [[ -n "$direct_dir" ]]; then
@@ -151,31 +116,19 @@ raw="$(
         --with-nth=1 \
         --prompt='Open project > ' \
         --pointer='>' \
-        --header='Enter: open new tab in directory  |  Ctrl-Y: insert cd command  |  Esc: Cancel' \
-        --expect=ctrl-y \
+        --header='Enter: open new tab in directory  |  Esc: Cancel' \
         --layout=reverse \
         --border=none \
         --preview="$preview_cmd" \
         --preview-window='right:52%:wrap:border-left' \
-        --color='bg:-1,bg+:#1e2030,fg:#a6adc8,fg+:#cdd6f4,hl:#cba6f7,hl+:#cba6f7,prompt:#89b4fa,pointer:#89b4fa,marker:#a6e3a1,header:#6c7086,border:#89b4fa,info:#6c7086' ||
+        --color='bg:-1,bg+:bright-black,fg:-1,fg+:bright-white,hl:magenta,hl+:magenta,prompt:blue,pointer:blue,marker:green,header:bright-black,border:blue,info:bright-black' ||
         true
 )"
 
 [[ -z "$raw" ]] && exit 0
 
-key=""
 selection="$raw"
-if [[ "$raw" == *$'\n'* ]]; then
-    key="${raw%%$'\n'*}"
-    selection="${raw#*$'\n'}"
-fi
-[[ -z "$selection" ]] && exit 0
-
 raw_target="${selection##*$'\t'}"
 [[ -d "$raw_target" ]] || exit 0
 
-if [[ "$key" == "ctrl-y" ]]; then
-    insert_cd "$raw_target"
-else
-    open_new_window "$raw_target"
-fi
+open_new_window "$raw_target"
