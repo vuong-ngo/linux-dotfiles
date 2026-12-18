@@ -64,10 +64,15 @@ element {
     padding: 22px 0px;
     border-radius: @radius-window;
     border: 1px;
-    border-color: @border-subtle;
+    border-color: @border-colour;
     background-color: @power-button;
     text-color: @foreground;
     cursor: pointer;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: @power-button;
+    text-color: @foreground;
 }
 
 element selected.normal {
@@ -98,7 +103,7 @@ textbox-power-uptime {
     width: 280px;
     padding: 9px 16px;
     border: 1px;
-    border-color: @border-subtle;
+    border-color: @border-colour;
     border-radius: @radius-box;
     background-color: @power-button;
     text-color: @foreground;
