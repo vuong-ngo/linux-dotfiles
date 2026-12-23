@@ -4,7 +4,7 @@
     "type": "file",
     "source": "~/.config/fastfetch/assets/logo.txt",
     "padding": {
-      "top": 3,
+      "top": 1,
       "left": 2,
       "right": 4
     },
@@ -49,27 +49,12 @@
       "key": "│ {#blue}󰏗  Pkgs    {#white}│"
     },
     {
-      "type": "shell",
-      "key": "│ {#cyan}  Shell   {#white}│"
-    },
-    {
       "type": "wm",
       "key": "│ {#cyan}  WM      {#white}│"
     },
     {
       "type": "terminal",
       "key": "│ {#cyan}  Term    {#white}│"
-    },
-    {
-      "type": "cpu",
-      "key": "│ {#magenta}󰻠  CPU     {#white}│",
-      "format": "{name} {#white}({cores-logical}) @ {freq-max}"
-    },
-    {
-      "type": "gpu",
-      "key": "│ {#magenta}󰢮  GPU     {#white}│",
-      "hideType": "integrated",
-      "format": "{name}"
     },
     {
       "type": "memory",
@@ -81,10 +66,6 @@
       "key": "│ {#green}󰋊  Disk    {#white}│",
       "folders": "/",
       "format": "{size-used} / {size-total} {#white}({size-percentage})"
-    },
-    {
-      "type": "uptime",
-      "key": "│ {#yellow}󰅐  Uptime  {#white}│"
     },
     {
       "type": "battery",
