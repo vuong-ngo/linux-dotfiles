@@ -89,6 +89,6 @@ Both popups set `TMUX_POPUP=1` and use rounded borders.
 
 - **Position & bar:** `status-position top`, `status-style "bg=default,fg=default"`, `status-interval 5`.
 - **Left:** `▍ <MODE> #S │ ` — active mode (`NORMAL` sky, `PREFIX` yellow, `VISUAL` mauve, `NAV` teal) and session `#S` grouped together, separated from tabs by `│`.
-- **Tabs:** compact `#I:#W` tabs separated by 2 spaces; active tab highlights index (`colour14`) and bold name (`[Z]` when zoomed); inactive tabs are muted with red `!` (bell) and yellow `•` (activity).
+- **Tabs:** clear `#I:#W` tabs separated by 2 spaces; active tab highlights index (`colour14`) and bold name (`[Z]` when zoomed); inactive tabs use readable `colour7` names with `colour8` indices, red `!` (bell), and yellow `*` (activity).
 - **Right:** optional `SYNC`, pane ratio `n/m` when split, current directory basename, optional SSH host `#h`, full weekday and date `%A %d/%m/%Y`, and mode-colored time `%H:%M ▐`.
 - **Borders:** single pane borders (`colour0` inactive, `colour14` active) and rounded popup borders (`colour14`).
