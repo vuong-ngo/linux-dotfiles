@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Tmux Quick Open URL Popup (Catppuccin Mocha, fzf)
+# Tmux Quick Open URL Popup (Terminal Palette, fzf)
 # Captures recent pane output (joining wrapped lines with -J), extracts URLs,
 # lets you pick with fzf, and opens the selected URL in the default browser.
 # ==============================================================================
@@ -35,16 +35,20 @@ selected="$(
         --header='Enter: Open in browser  |  Esc: Cancel' \
         --layout=reverse \
         --border=none \
-        --color='bg:-1,bg+:#1e2030,fg:#a6adc8,fg+:#cdd6f4,hl:#cba6f7,hl+:#cba6f7,prompt:#89b4fa,pointer:#89b4fa,header:#6c7086,border:#89b4fa,info:#6c7086' ||
+        --color='bg:-1,bg+:black,fg:-1,fg+:bright-white,hl:magenta,hl+:magenta,prompt:bright-cyan,pointer:bright-cyan,header:bright-black,border:bright-cyan,info:bright-black' ||
         true
 )"
 
 [[ -z "$selected" ]] && exit 0
 
 if command -v xdg-open >/dev/null 2>&1; then
-    nohup xdg-open "$selected" >/dev/null 2>&1 &
+    if command -v setsid >/dev/null 2>&1; then
+        setsid -f xdg-open "$selected" </dev/null >/dev/null 2>&1
+    else
+        nohup xdg-open "$selected" </dev/null >/dev/null 2>&1 &
+    fi
 elif command -v open >/dev/null 2>&1; then
-    nohup open "$selected" >/dev/null 2>&1 &
+    nohup open "$selected" </dev/null >/dev/null 2>&1 &
 else
     tmux display-message "No URL opener (xdg-open / open) found."
     exit 1
