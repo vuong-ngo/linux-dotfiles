@@ -29,7 +29,7 @@ Reload a running server with `Prefix + r` (`Ctrl+b` then `r`).
 - **Prefix:** `Ctrl+b` (default).
 - **Terminal:** `default-terminal "tmux-256color"`, `allow-passthrough all`, `extended-keys on` (`csi-u`), `focus-events on`, and `terminal-features` (`RGB`, `usstyle`, `extkeys`, `clipboard`) for `xterm-kitty`, `xterm-ghostty`, `foot*`, `alacritty*`, and `xterm-256color`.
 - **Behavior:** `escape-time 10`, `mode-keys vi`, `mouse on`, `set-clipboard on`, `history-limit 50000`, `display-time 2000`, `renumber-windows on`, `detach-on-destroy off`, `base-index 1`, `pane-base-index 1`.
-- **Windows:** `set-titles on` (`#S:#I:#W - #T`), `visual-activity off`, `visual-bell off`, `monitor-activity on`, `allow-rename off`, `aggressive-resize on`.
+- **Windows:** `set-titles on` (`#S:#I:#W - #T`), `visual-activity off`, `visual-bell off`, `bell-action none`, `monitor-activity on`, `allow-rename off`, `aggressive-resize on`.
 
 ## Keybindings
 
