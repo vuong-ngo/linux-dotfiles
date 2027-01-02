@@ -13,9 +13,7 @@ This directory contains portable, system-agnostic CLI and GUI application config
 | **Tmux**                 | `.config/tmux/`                                       | Zero-plugin multiplexer with default `Ctrl+b` prefix, `Ctrl+w hjkl` Neovim/Vim bridge, `fzf` Sessionizer & URL opener, and transparent bottom status bar. |
 | **VisiData**             | `.config/visidata/config.py`                          | Zero-plugin terminal spreadsheet/table viewer with Vim keybinds and transparent Graphite theme.                                                           |
 | **Ranger**               | `.config/ranger/`                                     | Zero-plugin terminal file manager with pure native Vim keybinds and transparent Graphite theme.                                                           |
-| **PipeWire Audio**       | `.config/pipewire/`                                   | High-precision resampling (`quality = 10`), multi-rate clock (`44.1–96 kHz`), low-crackling buffers, and AEC mic filter (AGC disabled).                   |
-| **WirePlumber Rules**    | `.config/wireplumber/wireplumber.conf.d/`             | Disables ALSA/Bluetooth idle suspend (no audio pops) and prioritizes high-bitrate Bluetooth codecs (`LDAC HQ`, `aptX HD`, `AAC`, `SBC-XQ`).               |
-| **EasyEffects 8 Presets**| `.local/share/easyeffects/{output,input}/`            | Windows-grade DSP presets: `speaker-laptop-dts`, `headphone-hifi-warm`, `microphone-deepfilternet-studio`, and `microphone-rnnoise-light`.                |
+| **PipeWire AEC**         | `.config/pipewire/pipewire.conf.d/echo-cancel.conf`   | WebRTC Echo & Noise Cancellation in `monitor.mode = true` (keeps real hardware volume control).                                                           |
 | **Fcitx5**               | `.config/fcitx5/`                                     | Vietnamese input method configuration (Unikey / Wayland).                                                                                                 |
 | **VS Code**              | `.config/Code/User/`                                  | User `settings.json` and `keybindings.json` with absolute line numbers & Vim mode.                                                                        |
 | **Starship**             | `.config/starship.toml`                               | Fast, customizable prompt theme for Zsh/Bash.                                                                                                             |
@@ -31,10 +29,6 @@ Link these configuration files to your home directory:
 ```bash
 # Link config folders into ~/.config/
 cp -rs ~/dotfiles/dotfiles-global/.config/* ~/.config/
-
-# Link EasyEffects 8 presets into ~/.local/share/easyeffects/
-mkdir -p ~/.local/share/easyeffects
-cp -rs ~/dotfiles/dotfiles-global/.local/share/easyeffects/* ~/.local/share/easyeffects/
 
 # Link .zshrc profile
 cp -s ~/dotfiles/dotfiles-global/.zshrc ~/.zshrc
