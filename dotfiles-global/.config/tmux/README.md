@@ -1,6 +1,6 @@
 # Tmux Configuration
 
-Tmux configuration (`~/.config/tmux`) using built-in Tmux options and `fzf` popup scripts (no tmux plugins). All UI colors use terminal ANSI slots and `bg=default` so the bar follows the active terminal theme.
+Tmux configuration (`~/.config/tmux`) using built-in Tmux options and `fzf` popup scripts (no tmux plugins). All UI colors use exact **Catppuccin Mocha** truecolor hex values (`bg=default`) synced with Neovim (`catppuccin-mocha`).
 
 ## Files
 
@@ -85,8 +85,8 @@ The popup sets `TMUX_POPUP=1` and uses rounded borders.
 
 ## Status Bar & Styling
 
-- **Position & bar:** `status-position top`, `status-style "bg=default,fg=default"`, `status-interval 5`.
-- **Left:** `▍ <MODE> #S │ ` — active mode (`NORMAL` sky, `PREFIX` yellow, `VISUAL` mauve, `NAV` teal) and session `#S` grouped together, separated from tabs by `│`.
-- **Tabs:** clear `#I:#W` tabs separated by 2 spaces; active tab highlights index (`colour14`) and bold name (`[Z]` when zoomed); inactive tabs use readable `colour7` names with `colour8` indices, red `!` (bell), and yellow `*` (activity).
-- **Right:** optional `SYNC`, pane ratio `n/m` when split, current directory basename, optional SSH host `#h`, full weekday and date `%A %d/%m/%Y`, and mode-colored time `%H:%M ▐`.
-- **Borders:** single pane borders (`colour0` inactive, `colour14` active) and rounded popup borders (`colour14`).
+- **Position & bar:** `status-position top`, `status-style "bg=default,fg=#cdd6f4"`, `status-interval 5`.
+- **Left:** `▍ <MODE> #S │ ` — active mode (`NORMAL` sapphire `#74c7ec`, `PREFIX` yellow `#f9e2af`, `VISUAL` mauve `#cba6f7`, `NAV` teal `#94e2d5`) and session `#S` (lavender `#b4befe`) grouped together, separated from tabs by `│` (`#585b70`).
+- **Tabs:** clear `#I:#W` tabs separated by 2 spaces; active tab highlights index (`#74c7ec`) and bold white name (`#cdd6f4`, `[Z]` in `#cba6f7` when zoomed); inactive tabs use `#a6adc8` names with `#6c7086` indices, red `!` (`#f38ba8`), and yellow `*` (`#f9e2af`).
+- **Right:** optional `SYNC`, pane ratio `n/m` when split, current directory basename (`#94e2d5`), optional SSH host `#h` (`#fab387`), white weekday/date (`#cdd6f4` `%A %d/%m/%Y`), bold white time (`#cdd6f4` `%H:%M`), and mode-colored right edge accent `▐`.
+- **Borders:** single pane borders (`#6c7086` inactive, `#89b4fa` active) and rounded popup borders (`#89b4fa`), synced with Neovim `WinSeparator` and `FloatBorder`.
