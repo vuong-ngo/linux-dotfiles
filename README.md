@@ -89,7 +89,7 @@ linux-dotfiles/
 ### 4. Tmux Multiplexer (`dotfiles-global/.config/tmux`)
 
 - **Vi Copy Mode & System Clipboard**: Integrated Vi selection (`v`, `V`, `Ctrl+v`, `y`) with OSC 52 clipboard (`set-clipboard on`).
-- **Default Prefix & Vim Navigation**: Uses stock `Ctrl+b` prefix, `Ctrl+w h/j/k/l` pane navigation synced with Neovim/Vim, `Alt + Shift + H / L` window switching, and `fzf` popups (`Prefix, f` Sessionizer, `Prefix, u` Open URL).
+- **Default Prefix & Vim Navigation**: Uses stock `Ctrl+b` prefix, `Ctrl+w h/j/k/l` pane navigation synced with Neovim/Vim, `Alt + Shift + H / L` window switching, and `fzf` Sessionizer popup (`Prefix, f`).
 - **Transparent Bottom Status Bar**: Bottom-anchored Catppuccin Mocha bar (`bg=default`) showing state (`TMUX`, `PREFIX`, `VISUAL`, `NAV`), session name, underlined active window tab, and date/time.
 
 ### 5. Rofi Launchers (`dotfiles-niri/.config/rofi`)
@@ -150,7 +150,6 @@ linux-dotfiles/
 | `Prefix, D`                     | Create 28% Bottom Terminal Split         |
 | `Prefix, Shift + H / J / K / L` | Resize Active Pane (5 cells, repeatable) |
 | `Prefix, f`                     | Open `fzf` Sessionizer Popup             |
-| `Prefix, u`                     | Open `fzf` URL Picker Popup              |
 | `Prefix, v`                     | Enter Vim-Style Copy Mode                |
 | `Prefix, r`                     | Reload Tmux Configuration                |
 

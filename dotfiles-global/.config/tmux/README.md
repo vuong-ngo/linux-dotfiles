@@ -8,8 +8,7 @@ Tmux configuration (`~/.config/tmux`) using built-in Tmux options and `fzf` popu
 ~/.config/tmux/
 ├── tmux.conf
 ├── scripts/
-│   ├── sessionizer.sh   # fzf project directory picker (Prefix + f)
-│   └── open-url.sh      # fzf URL extractor/opener from pane history (Prefix + u)
+│   └── sessionizer.sh   # fzf project directory picker (Prefix + f)
 └── README.md
 ```
 
@@ -76,14 +75,13 @@ Default `%` and `"` split keys are unbound.
 
 Built-in vi keys (`V`, `Ctrl+v`, `h/j/k/l`, `w/b/e`, `g/G`, `Esc`) remain unchanged.
 
-### Popups (`fzf`)
+### Popup (`fzf`)
 
-Both popups set `TMUX_POPUP=1` and use rounded borders.
+The popup sets `TMUX_POPUP=1` and uses rounded borders.
 
 | Key         | Script                   | Behavior                                                               |
 | :---------- | :----------------------- | :--------------------------------------------------------------------- |
 | `Prefix, f` | `scripts/sessionizer.sh` | Pick a project directory (depth 1–2 via `fd`/`find`) and open it in a new tab after the current window. Override search paths with colon-separated `TMUX_SESSIONIZER_PATHS`, or run `sessionizer.sh <pane_id> <dir>` directly. |
-| `Prefix, u` | `scripts/open-url.sh`    | Extract URLs from the last 500 lines of the current pane and open the selected link via `xdg-open` / `open`. |
 
 ## Status Bar & Styling
 
