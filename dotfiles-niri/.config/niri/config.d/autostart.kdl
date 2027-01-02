@@ -19,4 +19,3 @@ spawn-sh-at-startup "[ -f \"$HOME/.cache/current_wallpaper\" ] && exec swaybg -i
 
 spawn-at-startup "fcitx5" "-d"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "-max-items" "50" "-max-dedupe-search" "50" "store"
-spawn-sh-at-startup "if command -v easyeffects >/dev/null; then first_run=0; [ ! -f \"$HOME/.config/easyeffects/db/easyeffectsrc\" ] && first_run=1; easyeffects --service-mode --hide-window & if [ \"$first_run\" = 1 ]; then for _ in 1 2 3 4 5 6 7 8 9 10; do pw-cli ls Node 2>/dev/null | grep -q easyeffects_sink && break; sleep 0.5; done; sleep 0.5; easyeffects -l speaker-laptop-dts; easyeffects -l microphone-deepfilternet-studio; fi; fi"
