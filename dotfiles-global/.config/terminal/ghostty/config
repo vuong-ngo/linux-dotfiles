@@ -23,7 +23,7 @@ scrollback-limit = 2097152
 # Keep image previews with a 32 MiB budget per screen.
 image-storage-limit = 33554432
 link-url = true
-bell-features = system,attention,title
+bell-features = attention,title
 desktop-notifications = true
 
 # Keep shell integration; preserve the Foot block cursor.

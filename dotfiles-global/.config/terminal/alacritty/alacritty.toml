@@ -72,7 +72,6 @@ multiplier = 3
 [mouse]
 hide_when_typing = true
 
-# Audible system bell without a visual flash (same helpers as Foot).
+# Silent bell: no audio and no visual flash.
 [bell]
 duration = 0
-command = { program = "sh", args = ["-c", "canberra-gtk-play -i bell -d 'Terminal Bell' 2>/dev/null || pw-play /usr/share/sounds/freedesktop/stereo/bell.oga 2>/dev/null"] }
